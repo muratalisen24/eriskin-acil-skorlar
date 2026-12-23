@@ -1,0 +1,3487 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acil Skor — Erişkin Acil Skorlamalar</title>
+<meta name="description" content="Erişkin acil servis pratisyenleri ve ekibi için tek dosyalık, dış bağımlılıksız klinik skorlama aracı. Hasta verileri kaydedilmez.">
+<meta name="theme-color" id="themeColorMeta" content="#0B4F55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Acil Skor">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B4F55'/%3E%3Crect x='14' y='12' width='36' height='42' rx='6' fill='rgba(255,255,255,0.14)' stroke='%23FFFFFF' stroke-width='2.5'/%3E%3Crect x='23' y='8' width='18' height='7' rx='3' fill='%23D9880F'/%3E%3Cpolyline points='17,32 23,32 26,27 29,37 32,20 35,43 38,30 41,32 47,32' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='20' y='45' width='13' height='3' rx='1.5' fill='%23FFFFFF' opacity='0.85'/%3E%3Crect x='35' y='45' width='9' height='3' rx='1.5' fill='%23F5B041'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<style>
+:root {
+  --bg: #F2F6F6;
+  --surface: #FFFFFF;
+  --surface-2: #E8F0F0;
+  --surface-3: #DCE8E8;
+  --border: #C9D8D8;
+  --border-strong: #8FAAB0;
+  --text: #102427;
+  --text-muted: #466165;
+  --header-bg: #0B4F55;
+  --header-text: #FFFFFF;
+  --header-muted: #CBE0E2;
+  --header-chip: rgba(255, 255, 255, 0.14);
+  --header-chip-active: #FFFFFF;
+  --header-chip-active-text: #0B4F55;
+  --accent: #0B4F55;
+  --accent-hover: #083B40;
+  --accent-text: #FFFFFF;
+  --accent-soft: #DFEEEE;
+  --accent-border: #8BB6B8;
+  --amber: #B7791F;
+  --amber-soft: #FEF5E4;
+  --amber-border: #E8C67D;
+  --amber-text: #7A4B00;
+  --star: #D9880F;
+  --danger-text: #9B2226;
+  --danger-border: #DFB0B2;
+  --danger-soft: #FBEDEE;
+
+  --risk-low-bg: #E6F4EC;
+  --risk-low-border: #89C9A5;
+  --risk-low-text: #0F5132;
+  --risk-mod-bg: #FEF3DC;
+  --risk-mod-border: #E7BC66;
+  --risk-mod-text: #7A4700;
+  --risk-high-bg: #FDEAEA;
+  --risk-high-border: #E3989B;
+  --risk-high-text: #842029;
+  --risk-crit-bg: #8E1B22;
+  --risk-crit-border: #6E1319;
+  --risk-crit-text: #FFFFFF;
+  --risk-pending-bg: #EDF2F4;
+  --risk-pending-border: #BCCDD1;
+  --risk-pending-text: #3A5459;
+  --risk-blocked-bg: #F8E9F1;
+  --risk-blocked-border: #D9A9C1;
+  --risk-blocked-text: #6B1D44;
+
+  --shadow-sm: 0 1px 2px rgba(11, 45, 49, 0.06);
+  --shadow-md: 0 6px 20px rgba(11, 45, 49, 0.10);
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+[data-theme="dark"] {
+  --bg: #0C1719;
+  --surface: #132225;
+  --surface-2: #1A2D31;
+  --surface-3: #223A3F;
+  --border: #284247;
+  --border-strong: #41686F;
+  --text: #EAF4F4;
+  --text-muted: #9AB7BA;
+  --header-bg: #082B2F;
+  --header-text: #F2F9F9;
+  --header-muted: #A9CACA;
+  --header-chip: rgba(255, 255, 255, 0.10);
+  --header-chip-active: #54BDB5;
+  --header-chip-active-text: #072023;
+  --accent: #4CB5AD;
+  --accent-hover: #65CBC3;
+  --accent-text: #062124;
+  --accent-soft: #173438;
+  --accent-border: #2E686B;
+  --amber: #F0B44A;
+  --amber-soft: #2E2412;
+  --amber-border: #6D521E;
+  --amber-text: #F7D48F;
+  --star: #F4BA4E;
+  --danger-text: #F2A2A5;
+  --danger-border: #6F3236;
+  --danger-soft: #2D181A;
+
+  --risk-low-bg: #122B20;
+  --risk-low-border: #2D6A4E;
+  --risk-low-text: #95E0BA;
+  --risk-mod-bg: #2E230F;
+  --risk-mod-border: #7C5B1D;
+  --risk-mod-text: #F9D283;
+  --risk-high-bg: #33191B;
+  --risk-high-border: #7F353A;
+  --risk-high-text: #F8A8AB;
+  --risk-crit-bg: #9E2129;
+  --risk-crit-border: #D14C54;
+  --risk-crit-text: #FFFFFF;
+  --risk-pending-bg: #18292D;
+  --risk-pending-border: #335056;
+  --risk-pending-text: #B5CED2;
+  --risk-blocked-bg: #2E1826;
+  --risk-blocked-border: #75395A;
+  --risk-blocked-text: #F1B3D3;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+
+button, input {
+  font-family: inherit;
+  touch-action: manipulation;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  box-shadow: var(--shadow-md);
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 10px 12px 9px 12px;
+}
+
+.top-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.brand {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.14);
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-right: 9px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.brand-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--header-muted);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.header-actions {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.hdr-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--header-text);
+  border-radius: 9px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.hdr-btn:active {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.hdr-btn-icon {
+  width: 34px;
+  padding: 0;
+}
+
+.search-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  margin-top: -8px;
+  width: 16px;
+  height: 16px;
+  color: rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 16px; /* Prevents iOS auto-zoom */
+  padding: 0 36px 0 34px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-input::-webkit-input-placeholder {
+  color: rgba(255, 255, 255, 0.70);
+  font-size: 14px;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.70);
+  font-size: 14px;
+}
+
+.search-input:focus {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+.search-clear {
+  position: absolute;
+  right: 4px;
+  top: 3px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  border-radius: 8px;
+}
+
+.search-clear.visible {
+  display: block;
+}
+
+.chips-row {
+  display: -webkit-flex;
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.chips-row::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid transparent;
+  background: var(--header-chip);
+  color: var(--header-text);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  margin-right: 6px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.chip.active {
+  background: var(--header-chip-active);
+  color: var(--header-chip-active-text);
+}
+
+.chip:last-child {
+  margin-right: 0;
+}
+
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 12px calc(12px + env(safe-area-inset-right)) calc(36px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+}
+
+.privacy-bar {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+}
+
+.privacy-bar-left {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.privacy-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1B8A5A;
+  margin-right: 8px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.count-text {
+  font-weight: 600;
+  color: var(--text);
+  margin-left: 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+.empty-state strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.score-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.score-card.is-open {
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+}
+
+.card-head {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: stretch;
+  align-items: stretch;
+  background: var(--surface);
+}
+
+.card-head-toggle {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  padding: 13px 6px 13px 14px;
+  cursor: pointer;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.card-head-toggle:active {
+  background: var(--surface-2);
+}
+
+.card-title-col {
+  min-width: 0;
+  padding-right: 8px;
+}
+
+.card-title-line {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+}
+
+.card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-right: 6px;
+  line-height: 1.25;
+}
+
+.card-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  line-height: 1.2;
+}
+
+.card-badge.warn {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  border-color: var(--amber-border);
+}
+
+.card-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+.card-status-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.card-status-pill.low {
+  background: var(--risk-low-bg);
+  border-color: var(--risk-low-border);
+  color: var(--risk-low-text);
+}
+
+.card-status-pill.mod {
+  background: var(--risk-mod-bg);
+  border-color: var(--risk-mod-border);
+  color: var(--risk-mod-text);
+}
+
+.card-status-pill.high {
+  background: var(--risk-high-bg);
+  border-color: var(--risk-high-border);
+  color: var(--risk-high-text);
+}
+
+.card-status-pill.crit {
+  background: var(--risk-crit-bg);
+  border-color: var(--risk-crit-border);
+  color: var(--risk-crit-text);
+}
+
+.card-status-pill.blocked {
+  background: var(--risk-blocked-bg);
+  border-color: var(--risk-blocked-border);
+  color: var(--risk-blocked-text);
+}
+
+.card-status-pill.pending {
+  background: var(--risk-pending-bg);
+  border-color: var(--risk-pending-border);
+  color: var(--risk-pending-text);
+}
+
+.card-side-btns {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding-right: 6px;
+}
+
+.fav-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+  width: 38px;
+  height: 44px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--border-strong);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.fav-btn.is-fav {
+  color: var(--star);
+}
+
+.chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+  margin-right: 4px;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.score-card.is-open .chevron {
+  -webkit-transform: rotate(180deg);
+  transform: rotate(180deg);
+}
+
+.card-body {
+  display: none;
+  border-top: 1px solid var(--border);
+  padding: 12px 14px 14px 14px;
+}
+
+.score-card.is-open .card-body {
+  display: block;
+}
+
+.prereq-box {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  color: var(--amber-text);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.prereq-box strong {
+  font-weight: 700;
+}
+
+.prereq-box.danger-banner {
+  background: var(--risk-high-bg);
+  border-color: var(--risk-high-border);
+  border-left-color: #B42318;
+  color: var(--risk-high-text);
+}
+
+.gate-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px;
+  margin-bottom: 12px;
+}
+
+.gate-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.mode-bar {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  margin-bottom: 12px;
+}
+
+.mode-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.seg-group {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: -3px;
+}
+
+.seg-btn {
+  -webkit-flex: 1;
+  flex: 1;
+  min-width: 82px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 6px 8px;
+  margin: 3px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.seg-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.seg-btn.active-warn {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #FFFFFF;
+}
+
+.section-sep {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 5px 9px;
+  border-radius: 6px;
+  margin: 12px 0 6px 0;
+}
+
+.field-row {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.field-row:last-of-type {
+  border-bottom: none;
+}
+
+.field-row.missing-highlight .field-label:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.field-yn {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.field-text {
+  -webkit-flex: 1;
+  flex: 1;
+  padding-right: 10px;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.field-pts-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin-left: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-pts-tag.neg {
+  color: var(--risk-low-text);
+  background: var(--risk-low-bg);
+}
+
+.field-help {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.32;
+}
+
+.yn-group {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-shrink: 0;
+  flex-shrink: 0;
+}
+
+.yn-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 56px;
+  height: 40px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 9px;
+}
+
+.yn-btn:first-child {
+  border-radius: 8px 0 0 8px;
+}
+
+.yn-btn:last-child {
+  border-radius: 0 8px 8px 0;
+  margin-left: -1px;
+}
+
+.yn-btn.active-no {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+  color: var(--text);
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+.yn-btn.active-yes {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  position: relative;
+  z-index: 2;
+}
+
+.yn-btn.active-yes-warn {
+  background: #B42318;
+  border-color: #B42318;
+  color: #FFFFFF;
+  font-weight: 700;
+  position: relative;
+  z-index: 2;
+}
+
+.yn-btn.active-yes-good {
+  background: #0F6A43;
+  border-color: #0F6A43;
+  color: #FFFFFF;
+  font-weight: 700;
+  position: relative;
+  z-index: 2;
+}
+
+.radio-opts {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin: 7px -3px 0 -3px;
+}
+
+.opt-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 9px;
+  padding: 8px 10px;
+  margin: 3px;
+  font-size: 12.5px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  min-height: 44px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.opt-btn.compact {
+  width: auto;
+  -webkit-flex: 1 1 30%;
+  flex: 1 1 30%;
+  min-width: 96px;
+}
+
+.opt-btn .opt-pts {
+  font-weight: 700;
+  font-size: 11.5px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 5px;
+  padding: 2px 6px;
+  margin-left: 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.opt-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.opt-btn.active .opt-pts {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--accent-text);
+}
+
+.result-box {
+  margin-top: 12px;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  border: 1px solid var(--risk-pending-border);
+  background: var(--risk-pending-bg);
+  color: var(--risk-pending-text);
+}
+
+.result-box.low {
+  border-color: var(--risk-low-border);
+  background: var(--risk-low-bg);
+  color: var(--risk-low-text);
+}
+
+.result-box.mod {
+  border-color: var(--risk-mod-border);
+  background: var(--risk-mod-bg);
+  color: var(--risk-mod-text);
+}
+
+.result-box.high {
+  border-color: var(--risk-high-border);
+  background: var(--risk-high-bg);
+  color: var(--risk-high-text);
+}
+
+.result-box.crit {
+  border-color: var(--risk-crit-border);
+  background: var(--risk-crit-bg);
+  color: var(--risk-crit-text);
+}
+
+.result-box.blocked {
+  border-color: var(--risk-blocked-border);
+  background: var(--risk-blocked-bg);
+  color: var(--risk-blocked-text);
+}
+
+.result-top {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: baseline;
+  align-items: baseline;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.result-score {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  margin-right: 10px;
+}
+
+.result-class {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.result-detail {
+  font-size: 12.5px;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+.result-alt {
+  font-size: 12px;
+  line-height: 1.35;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid currentColor;
+  opacity: 0.90;
+}
+
+.result-breakdown {
+  font-size: 11.5px;
+  line-height: 1.35;
+  margin-top: 6px;
+  opacity: 0.88;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-actions {
+  display: -webkit-flex;
+  display: flex;
+  margin-top: 10px;
+}
+
+.btn {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: -webkit-inline-flex;
+  display: inline-flex;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: center;
+  justify-content: center;
+  padding: 0 14px;
+}
+
+.btn-reset {
+  -webkit-flex: 0 0 auto;
+  flex: 0 0 auto;
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+  margin-right: 8px;
+}
+
+.btn-reset:active {
+  opacity: 0.8;
+}
+
+.btn-copy {
+  -webkit-flex: 1;
+  flex: 1;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 1px solid var(--accent);
+}
+
+.btn-copy:active {
+  background: var(--accent-hover);
+}
+
+.note-box {
+  margin-top: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.42;
+}
+
+.note-box strong {
+  color: var(--text);
+}
+
+.card-footer {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.38;
+}
+
+.disclaimer-inline {
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.app-footer {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.app-footer strong {
+  color: var(--text);
+}
+
+.footer-actions {
+  margin-top: 10px;
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-align-items: center;
+  align-items: center;
+  -webkit-justify-content: space-between;
+  justify-content: space-between;
+}
+
+.btn-mini {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  -webkit-transform: translateX(-50%) translateY(16px);
+  transform: translateX(-50%) translateY(16px);
+  background: #102427;
+  color: #FFFFFF;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 100;
+}
+
+[data-theme="dark"] .toast {
+  background: #4CB5AD;
+  color: #062124;
+}
+
+.toast.warn {
+  background: #8A4F00;
+  color: #FFFFFF;
+}
+
+.toast.show {
+  opacity: 1;
+  -webkit-transform: translateX(-50%) translateY(0);
+  transform: translateX(-50%) translateY(0);
+}
+
+.fields-blocked {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.scale2-warn {
+  margin-top: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--amber-text);
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  border-radius: 7px;
+  padding: 5px 8px;
+}
+
+@media (max-width: 430px) {
+  .field-yn {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+    -webkit-align-items: stretch;
+    align-items: stretch;
+  }
+  .field-text {
+    padding-right: 0;
+    margin-bottom: 7px;
+  }
+  .yn-group {
+    width: 100%;
+  }
+  .yn-btn {
+    -webkit-flex: 1;
+    flex: 1;
+  }
+  .card-title {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="top-row">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="4" y="3" width="16" height="19" rx="3" stroke="#FFFFFF" stroke-width="2" fill="rgba(255,255,255,0.10)"/>
+            <rect x="8.5" y="1.5" width="7" height="3.2" rx="1.4" fill="#F5B041"/>
+            <polyline points="6.5,12 9,12 10.6,9.2 12.4,15.5 14.2,8.5 15.8,12 17.5,12" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <line x1="7.5" y1="18" x2="13.5" y2="18" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="16.4" cy="18" r="1.2" fill="#F5B041"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Acil Skor</div>
+          <div class="brand-sub">Erişkin Acil Skorlamalar • MVP v1</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="hdr-btn" id="toggleAllBtn" aria-label="Tüm kartları aç veya kapat">Tümünü Aç</button>
+        <button type="button" class="hdr-btn hdr-btn-icon" id="themeBtn" aria-label="Temayı değiştir" title="Açık / Koyu Tema">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+      </svg>
+      <input type="search" id="searchInput" class="search-input" placeholder="Skor veya klinik durum ara (ör. Wells, göğüs, pnömoni, GKS)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Skor ara">
+      <button type="button" id="searchClearBtn" class="search-clear" aria-label="Aramayı temizle">&times;</button>
+    </div>
+
+    <div class="chips-row" id="chipsRow" role="tablist" aria-label="Kategori filtreleri"></div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="privacy-bar">
+    <div class="privacy-bar-left">
+      <span class="privacy-dot" aria-hidden="true"></span>
+      <span>Hasta seçimleri hafızada tutulmaz (yalnızca tema ve favoriler saklanır).</span>
+    </div>
+    <span class="count-text" id="visibleCount">20 skor</span>
+  </div>
+
+  <div id="cardsContainer"></div>
+
+  <footer class="app-footer">
+    <div><strong>Kapsam ve Güvenlik Notu:</strong> Bu araç karar destek amaçlıdır; klinik yargının ve hastanın bütüncül değerlendirmesinin yerine geçmez. Tüm eşik ve protokolleri kurumunuzun güncel protokolü ve ulusal/uluslararası kılavuzlarla teyit edin.</div>
+    <div style="margin-top:6px;"><strong>2. Sürüm (v2) için planlanan uzun ölçekler:</strong> NIHSS, PSI/PORT, SOFA.</div>
+    <div class="footer-actions">
+      <span style="font-size:11.5px;">Erişkin Acil Skorlamalar • Çevrimdışı tek dosya (dış bağımlılıksız)</span>
+      <button type="button" class="btn-mini" id="resetAllBtn">Tüm Seçimleri Sıfırla</button>
+    </div>
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_THEME = 'eriskin_acil_skor_theme_v1';
+  var STORAGE_FAVS = 'eriskin_acil_skor_favs_v1';
+
+  var CATEGORIES = [
+    { id: 'all', label: 'Tümü' },
+    { id: 'fav', label: '★ Favoriler' },
+    { id: 'chest', label: 'Göğüs Ağrısı & TE' },
+    { id: 'cardio', label: 'Kardiyoloji / AF' },
+    { id: 'resp', label: 'Solunum & Sepsis' },
+    { id: 'trauma', label: 'Travma & Ortopedi' },
+    { id: 'neuro_gi', label: 'Nöro, Cerrahi & GİS' }
+  ];
+
+  var GBS_UREA_OPTIONS = {
+    urea_mg: [
+      { v: '0', label: '< 39 mg/dL (< 6,5 mmol/L)', pts: 0 },
+      { v: '2', label: '39 – 47,9 mg/dL (6,5 – <8,0 mmol/L)', pts: 2 },
+      { v: '3', label: '48 – 59,9 mg/dL (8,0 – <10,0 mmol/L)', pts: 3 },
+      { v: '4', label: '60 – 149,9 mg/dL (10,0 – <25,0 mmol/L)', pts: 4 },
+      { v: '6', label: '≥ 150 mg/dL (≥ 25,0 mmol/L)', pts: 6 }
+    ],
+    bun_mg: [
+      { v: '0', label: '< 18,2 mg/dL (< 6,5 mmol/L üre)', pts: 0 },
+      { v: '2', label: '18,2 – 22,3 mg/dL (6,5 – <8,0 mmol/L)', pts: 2 },
+      { v: '3', label: '22,4 – 27,9 mg/dL (8,0 – <10,0 mmol/L)', pts: 3 },
+      { v: '4', label: '28,0 – 69,9 mg/dL (10,0 – <25,0 mmol/L)', pts: 4 },
+      { v: '6', label: '≥ 70,0 mg/dL (≥ 25,0 mmol/L)', pts: 6 }
+    ],
+    mmol: [
+      { v: '0', label: '< 6,5 mmol/L (< 39 mg/dL üre)', pts: 0 },
+      { v: '2', label: '6,5 – 7,9 mmol/L (39 – 47,9 mg/dL)', pts: 2 },
+      { v: '3', label: '8,0 – 9,9 mmol/L (48 – 59,9 mg/dL)', pts: 3 },
+      { v: '4', label: '10,0 – 24,9 mmol/L (60 – 149,9 mg/dL)', pts: 4 },
+      { v: '6', label: '≥ 25,0 mmol/L (≥ 150 mg/dL)', pts: 6 }
+    ]
+  };
+
+  var SCORES = [
+    /* ===================== GÖĞÜS AĞRISI & TROMBOEMBOLİ ===================== */
+    {
+      id: 'heart',
+      cat: 'chest',
+      catLabel: 'Göğüs Ağrısı & TE',
+      title: 'HEART Skoru',
+      subtitle: 'Akut göğüs ağrısında 6 haftalık MACE riski',
+      keywords: 'aks acs nstemi mi troponin hs-ctn konvansiyonel kalp krizi gogus agrisi ekg',
+      prereq: '<strong>Dışlama / Ön Koşul:</strong> EKG\'de ST elevasyonu (STEMI) veya yüksek riskli akut koroner sendrom/hemodinamik instabilite varsa HEART skoru kullanılmaz; doğrudan STEMI/acil revaskülarizasyon protokolü uygulanır.',
+      note: '<strong>Konvansiyonel cTn vs hs-cTn Eşik Notu:</strong> Troponin puanlamasında laboratuvarınızın 99. persentil üst referans limitini (URL) esas alın (≤URL: 0, >1–3× URL: +1, >3× URL: +2). Yüksek duyarlıklı troponin (hs-cTn) kullanılıyorsa tek ölçüm veya seri değişim (ESC 0/1s veya 0/2s algoritması) HEART skorunu tamamlar; özellikle göğüs ağrısı başlangıcı <3 saatse tek ölçümle dışlama yapmayın.',
+      source: 'Kaynak: Six et al. 2008; Backus et al. 2013 (HEART); ESC 2023 AKS Kılavuzu ile birlikte değerlendirilir.',
+      evaluator: 'heart',
+      maxPts: 10,
+      fields: [
+        {
+          key: 'h', label: 'H — Öykü (History)', type: 'radio',
+          help: 'İskemik karakter (baskı, yayılım, efor, terleme, bulantı)',
+          options: [
+            { v: '0', label: 'Hafif şüpheli (tipik olmayan özellikler ağırlıkta)', pts: 0 },
+            { v: '1', label: 'Orta şüpheli (tipik ve atipik özellikler karışık)', pts: 1 },
+            { v: '2', label: 'Yüksek şüpheli (tipik iskemik göğüs ağrısı)', pts: 2 }
+          ]
+        },
+        {
+          key: 'e', label: 'E — EKG (ECG)', type: 'radio',
+          help: 'İlk değerlendirme EKG bulgusu (STEMI hariç)',
+          options: [
+            { v: '0', label: 'Normal', pts: 0 },
+            { v: '1', label: 'Non-spesifik repolarizasyon değişikliği / LBBB / LVH / pace', pts: 1 },
+            { v: '2', label: 'Anlamlı ST depresyonu (≥0,5–1 mm veya dinamik değişiklik)', pts: 2 }
+          ]
+        },
+        {
+          key: 'a', label: 'A — Yaş (Age)', type: 'radio', compact: true,
+          options: [
+            { v: '0', label: '< 45 yaş', pts: 0 },
+            { v: '1', label: '45 – 64 yaş', pts: 1 },
+            { v: '2', label: '≥ 65 yaş', pts: 2 }
+          ]
+        },
+        {
+          key: 'r', label: 'R — Risk Faktörleri', type: 'radio',
+          help: 'HT, DM, HL, aktif/yakın sigara, ailede erken KAH, obezite (VKİ >30)',
+          options: [
+            { v: '0', label: 'Bilinen risk faktörü yok', pts: 0 },
+            { v: '1', label: '1 – 2 risk faktörü', pts: 1 },
+            { v: '2', label: '≥ 3 risk faktörü VEYA bilinen aterosklerotik hastalık (KAH, MI, PKG/CABG, inme/GİA, PAH)', pts: 2 }
+          ]
+        },
+        {
+          key: 't', label: 'T — Başlangıç Troponin', type: 'radio',
+          help: 'Yerel laboratuvar 99. persentil URL değerine göre (konvansiyonel veya hs-cTn)',
+          options: [
+            { v: '0', label: '≤ Normal üst sınır (1× URL)', pts: 0 },
+            { v: '1', label: '> 1× – 3× URL', pts: 1 },
+            { v: '2', label: '> 3× URL', pts: 2 }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'wells-dvt',
+      cat: 'chest',
+      catLabel: 'Göğüs Ağrısı & TE',
+      title: 'Wells DVT Skoru',
+      subtitle: 'Derin ven trombozu klinik ön test olasılığı',
+      keywords: 'dvt derin ven trombozu bacak sisligi odem d-dimer usg venoz',
+      prereq: '<strong>Ön Koşul:</strong> Erişkin, semptomatik alt ekstremite DVT şüphesi. Yaygın/gebelik/yeni travma veya zaten antikoagülan kullanan hastalarda D-dimer performansı değişebilir.',
+      note: '<strong>Eşik Notu:</strong> 2\'li (güncel) modelde ≤1 DVT olasılığı düşük (D-dimer negatifse dışlanır), ≥2 yüksek (doğrudan kompresyon USG). 3\'lü klasik model de ayrıca gösterilir.',
+      source: 'Kaynak: Wells et al. 2003 (Lancet / NEJM); ESC & NICE VTE yaklaşımları.',
+      evaluator: 'wells-dvt',
+      maxPts: 9,
+      fields: [
+        { key: 'cancer', label: 'Aktif kanser', help: 'Tedavi altında, son 6 ayda tedavi edilmiş veya palyatif', type: 'yesno', pts: 1 },
+        { key: 'paralysis', label: 'Paralizi, parezi veya alt ekstremitede yakın alçı/immobilizasyon', type: 'yesno', pts: 1 },
+        { key: 'bedridden', label: 'Yakın zamanda ≥3 gün yatak istirahati veya son 12 haftada majör cerrahi', help: 'Genel veya bölgesel anestezi gerektiren cerrahi', type: 'yesno', pts: 1 },
+        { key: 'tenderness', label: 'Derin venöz sistem trasesinde lokalize hassasiyet', type: 'yesno', pts: 1 },
+        { key: 'entire', label: 'Tüm bacakta şişlik', type: 'yesno', pts: 1 },
+        { key: 'calf', label: 'Baldırda >3 cm çap farkı', help: 'Tibial tüberozitenin 10 cm altından ölçüm (semptomatik taraf daha kalın)', type: 'yesno', pts: 1 },
+        { key: 'pitting', label: 'Semptomatik bacakta gode bırakan ödem', help: 'Asemptomatik tarafa göre daha belirgin', type: 'yesno', pts: 1 },
+        { key: 'collateral', label: 'Kollateral yüzeyel venler', help: 'Variköz olmayan görünür venler', type: 'yesno', pts: 1 },
+        { key: 'prev', label: 'Önceden belgelenmiş DVT öyküsü', type: 'yesno', pts: 1 },
+        { key: 'alt', label: 'Alternatif tanı en az DVT kadar olası', help: 'Bu kriter seçilirse toplamdan 2 puan düşülür', type: 'yesno', pts: -2 }
+      ]
+    },
+    {
+      id: 'wells-pe',
+      cat: 'chest',
+      catLabel: 'Göğüs Ağrısı & TE',
+      title: 'Wells PE Skoru',
+      subtitle: 'Pulmoner emboli klinik ön test olasılığı',
+      keywords: 'pe pulmoner emboli btpa d-dimer nefes darligi hemoptizi tasikardi',
+      prereq: '<strong>Ön Koşul:</strong> Hemodinamik olarak stabil, akut PE şüphesi olan erişkinler. Şok/masif PE şüphesinde gecikmeden acil yatak başı EKO ve resüsitasyon protokolü uygulanır.',
+      note: '<strong>Eşik Notu:</strong> 2\'li modifiye Wells (≤4 olası değil / >4 olası) ve 3\'lü klasik Wells (<2 düşük / 2–6 orta / >6 yüksek) birlikte raporlanır. >50 yaşta negatif D-dimer yorumunda kurum protokolüne göre yaşa düzeltilmiş eşik (yaş×10 ng/mL FEU) kullanılabilir.',
+      source: 'Kaynak: Wells et al. 2000 (Thromb Haemost); ESC 2019 Akut PE Kılavuzu.',
+      evaluator: 'wells-pe',
+      maxPts: 12.5,
+      fields: [
+        { key: 'dvt_signs', label: 'DVT klinik bulgu ve semptomları', help: 'Alt ekstremitede şişlik ve derin ven palpasyonunda ağrı', type: 'yesno', pts: 3 },
+        { key: 'most_likely', label: 'Alternatif tanı PE\'den daha az olası (PE en olası tanı)', type: 'yesno', pts: 3 },
+        { key: 'hr', label: 'Nabız >100/dk', type: 'yesno', pts: 1.5 },
+        { key: 'immob', label: 'İmmobilizasyon (≥3 gün) veya son 4 haftada cerrahi', type: 'yesno', pts: 1.5 },
+        { key: 'prev', label: 'Önceki belgelenmiş DVT / PE öyküsü', type: 'yesno', pts: 1.5 },
+        { key: 'hemoptysis', label: 'Hemoptizi', type: 'yesno', pts: 1 },
+        { key: 'cancer', label: 'Malignite', help: 'Aktif, son 6 ayda tedavi edilmiş veya palyatif', type: 'yesno', pts: 1 }
+      ]
+    },
+    {
+      id: 'perc',
+      cat: 'chest',
+      catLabel: 'Göğüs Ağrısı & TE',
+      title: 'PERC Kuralı',
+      subtitle: 'Düşük riskli hastada PE dışlama (Pulmonary Embolism Rule-out Criteria)',
+      keywords: 'pe pulmoner emboli dislama d-dimer gereksiz ostrojen hormon spo2',
+      prereq: '<strong>ZORUNLU ÖN KOŞUL:</strong> PERC yalnızca klinik ön test olasılığı <strong>DÜŞÜK (&lt;%15)</strong> hastalarda (ör. Wells PE &lt;2 veya düşük gestalt) geçerlidir. Orta veya yüksek riskli hastada kesinlikle PE dışlamak için kullanılamaz!',
+      prereqGate: {
+        question: 'Ön koşul onayı: Klinik ön test olasılığı DÜŞÜK (<%15) mü?',
+        yesLabel: 'Evet (Düşük Risk)',
+        noLabel: 'Hayır (Orta/Yüksek)',
+        blockedMsg: 'Ön test olasılığı düşük olmadığı için PERC Kuralı uygulanamaz. Wells PE / Revize Geneva algoritması ve D-dimer veya BTPA ile ilerleyin.'
+      },
+      note: '<strong>Yorum:</strong> Ön koşul düşük risk onaylandıktan sonra 8 kriterin <strong>tümü Hayır</strong> ise PE olasılığı &lt;%2\'dir ve ek test genellikle gerekmez. Herhangi 1 kriter bile Evet ise PERC negatif değildir.',
+      source: 'Kaynak: Kline et al. 2004 / 2008 (J Thromb Haemost); ACEP Klinik Politikası.',
+      evaluator: 'perc',
+      fields: [
+        { key: 'age50', label: 'Yaş ≥50', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'hr100', label: 'Nabız ≥100/dk', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'spo2', label: 'SpO₂ <%95 (oda havasında)', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'leg', label: 'Tek taraflı bacak şişliği', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'hemo', label: 'Hemoptizi', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'surg', label: 'Son 4 haftada cerrahi veya travma', help: 'Genel anestezi gerektiren cerrahi veya yatış/ciddi travma', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'prev', label: 'Önceki DVT veya PE öyküsü', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'hormone', label: 'Hormon / östrojen kullanımı', help: 'OKS, HRT veya östrojen içeren preparatlar', type: 'yesno', pts: 1, warnYes: true }
+      ]
+    },
+    {
+      id: 'revised-geneva',
+      cat: 'chest',
+      catLabel: 'Göğüs Ağrısı & TE',
+      title: 'Revize Geneva Skoru',
+      subtitle: 'Tamamen objektif PE klinik olasılık skoru',
+      badge: 'İsteğe bağlı',
+      keywords: 'pe pulmoner emboli cenevre geneva revize btpa d-dimer',
+      prereq: '<strong>Ön Koşul:</strong> Hemodinamik olarak stabil, akut PE şüphesi olan erişkin hastalar. Wells PE\'deki sübjektif "alternatif tanı" maddesini içermez.',
+      note: '<strong>Sürüm Notu:</strong> Bu kart orijinal <strong>Revize Geneva</strong> (maks. 22 puan) puanlamasını kullanır. 3\'lü sınıf: 0–3 düşük, 4–10 orta, ≥11 yüksek; 2\'li sınıf: ≤5 olası değil, ≥6 olası.',
+      source: 'Kaynak: Le Gal et al. 2006 (Ann Intern Med); ESC 2019 Akut PE Kılavuzu.',
+      evaluator: 'revised-geneva',
+      maxPts: 22,
+      fields: [
+        { key: 'age65', label: 'Yaş >65', type: 'yesno', pts: 1 },
+        { key: 'prev', label: 'Önceki DVT veya PE öyküsü', type: 'yesno', pts: 3 },
+        { key: 'surg', label: 'Son 1 ayda cerrahi veya alt ekstremite kırığı', help: 'Genel anestezi altında cerrahi veya kırık', type: 'yesno', pts: 2 },
+        { key: 'cancer', label: 'Aktif malignite', help: 'Solid/hematolojik aktif kanser veya <1 yıl içinde kür', type: 'yesno', pts: 2 },
+        { key: 'pain', label: 'Tek taraflı alt ekstremite ağrısı', type: 'yesno', pts: 3 },
+        { key: 'hemo', label: 'Hemoptizi', type: 'yesno', pts: 2 },
+        {
+          key: 'hr', label: 'Nabız (atım/dk)', type: 'radio', compact: true,
+          options: [
+            { v: '0', label: '< 75 /dk', pts: 0 },
+            { v: '3', label: '75 – 94 /dk', pts: 3 },
+            { v: '5', label: '≥ 95 /dk', pts: 5 }
+          ]
+        },
+        { key: 'palp', label: 'Alt ekstremite derin ven palpasyonunda ağrı VE tek taraflı ödem', type: 'yesno', pts: 4 }
+      ]
+    },
+
+    /* ===================== KARDİYOLOJİ / AF ===================== */
+    {
+      id: 'cha2ds2-va',
+      cat: 'cardio',
+      catLabel: 'Kardiyoloji / AF',
+      title: 'CHA₂DS₂-VA Skoru',
+      subtitle: 'Atriyal fibrilasyonda inme riski (ESC 2024 güncel)',
+      badge: 'ESC 2024',
+      keywords: 'af atriyal fibrilasyon inme antikoagulan oac doac varfarin cha2ds2va chads',
+      prereq: '<strong>Ön Koşul / İstisnalar:</strong> Valvüler AF (orta-ciddi mitral darlığı veya mekanik kapak), hipertrofik kardiyomiyopati veya kardiyak amiloidozda skor hesaplanmadan antikoagülasyon endikasyonu doğrudan değerlendirilir.',
+      note: '<strong>Avrupa Kılavuzu Güncellemesi (ESC 2024):</strong> Cinsiyet kategorisi (Sc) artık tromboembolik risk kararında karmaşıklık yaratması nedeniyle çıkarılmıştır. <strong>0 puan:</strong> düşük (rutin OAC yok); <strong>1 puan:</strong> orta (OAC düşünülebilir, Sınıf IIa); <strong>≥2 puan:</strong> yüksek (kontrendikasyon yoksa OAC önerilir, Sınıf I).',
+      source: 'Kaynak: ESC 2024 Atriyal Fibrilasyon Yönetimi Kılavuzu (CHA₂DS₂-VA).',
+      evaluator: 'cha2ds2-va',
+      maxPts: 8,
+      fields: [
+        { key: 'c', label: 'C — Kalp yetmezliği / Sol ventrikül disfonksiyonu', help: 'Yakın zamanda dekompanse KY veya orta-ciddi SV sistolik/diyastolik disfonksiyonu', type: 'yesno', pts: 1 },
+        { key: 'h', label: 'H — Hipertansiyon', help: 'Mevcut tanı veya antihipertansif tedavi öyküsü', type: 'yesno', pts: 1 },
+        {
+          key: 'age', label: 'A / A₂ — Yaş', type: 'radio', compact: true,
+          options: [
+            { v: '0', label: '< 65 yaş', pts: 0 },
+            { v: '1', label: '65 – 74 yaş', pts: 1 },
+            { v: '2', label: '≥ 75 yaş', pts: 2 }
+          ]
+        },
+        { key: 'd', label: 'D — Diabetes mellitus', type: 'yesno', pts: 1 },
+        { key: 's', label: 'S₂ — Önceki inme, GİA veya sistemik tromboemboli', type: 'yesno', pts: 2 },
+        { key: 'v', label: 'V — Vasküler hastalık', help: 'Geçirilmiş MI, periferik arter hastalığı veya aort plağı', type: 'yesno', pts: 1 }
+      ]
+    },
+    {
+      id: 'cha2ds2-vasc',
+      cat: 'cardio',
+      catLabel: 'Kardiyoloji / AF',
+      title: 'CHA₂DS₂-VASc Skoru',
+      subtitle: 'Klasik AF inme riski (cinsiyet kategorisi dahil)',
+      badge: 'Klasik / Karşılaştırma',
+      keywords: 'af atriyal fibrilasyon inme antikoagulan oac cha2ds2vasc kadin',
+      prereq: '<strong>Kılavuz Farkı Uyarısı:</strong> ESC 2024 AF Kılavuzu bu skordaki kadın cinsiyet (Sc) puanını kaldırarak <strong>CHA₂DS₂-VA</strong> kullanımına geçmiştir. Bu kart eski protokoller veya ABD (AHA/ACC/HRS) karşılaştırması için tutulmuştur.',
+      note: '<strong>Eşik Notu:</strong> Erkek 0 / Kadın 1: düşük risk; Erkek 1 / Kadın 2: orta risk (OAC düşünülebilir); Erkek ≥2 / Kadın ≥3: yüksek risk (OAC önerilir).',
+      source: 'Kaynak: Lip et al. 2010 (Chest); AHA/ACC/ACCP/HRS 2023 AF Kılavuzu.',
+      evaluator: 'cha2ds2-vasc',
+      maxPts: 9,
+      fields: [
+        { key: 'c', label: 'C — Kalp yetmezliği / SV disfonksiyonu', type: 'yesno', pts: 1 },
+        { key: 'h', label: 'H — Hipertansiyon', type: 'yesno', pts: 1 },
+        {
+          key: 'age', label: 'A / A₂ — Yaş', type: 'radio', compact: true,
+          options: [
+            { v: '0', label: '< 65 yaş', pts: 0 },
+            { v: '1', label: '65 – 74 yaş', pts: 1 },
+            { v: '2', label: '≥ 75 yaş', pts: 2 }
+          ]
+        },
+        { key: 'd', label: 'D — Diabetes mellitus', type: 'yesno', pts: 1 },
+        { key: 's', label: 'S₂ — Önceki inme, GİA veya tromboemboli', type: 'yesno', pts: 2 },
+        { key: 'v', label: 'V — Vasküler hastalık', help: 'MI, PAH veya aort plağı', type: 'yesno', pts: 1 },
+        {
+          key: 'sc', label: 'Sc — Cinsiyet kategorisi', type: 'radio', compact: true,
+          options: [
+            { v: '0', label: 'Erkek', pts: 0 },
+            { v: '1', label: 'Kadın (+1)', pts: 1 }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'has-bled',
+      cat: 'cardio',
+      catLabel: 'Kardiyoloji / AF',
+      title: 'HAS-BLED Skoru',
+      subtitle: 'Antikoagülasyon altında majör kanama riski',
+      keywords: 'kanama antikoagulan oac varfarin inr af atriyal fibrilasyon',
+      prereq: '<strong>Kritik Klinik Uyarı:</strong> Yüksek HAS-BLED skoru (≥3) <strong>tek başına oral antikoagülasyonu kesme veya vermeme nedeni DEĞİLDİR!</strong> Değiştirilebilir risk faktörlerini düzeltme (HT, NSAİİ/antiplatelet, alkol, labil INR) ve yakın izlem uyarısıdır.',
+      note: '<strong>Labil INR Notu:</strong> Hasta DOAC kullanıyorsa veya henüz VKA (varfarin) kullanmıyorsa "Labil INR" maddesinde <strong>Hayır</strong> seçilir.',
+      source: 'Kaynak: Pisters et al. 2010 (Chest); ESC 2024 AF Kılavuzu (değiştirilebilir risk odaklı değerlendirme).',
+      evaluator: 'has-bled',
+      maxPts: 9,
+      fields: [
+        { key: 'h', label: 'H — Kontrolsüz hipertansiyon', help: 'SKB >160 mmHg', type: 'yesno', pts: 1 },
+        { key: 'ar', label: 'A — Anormal böbrek fonksiyonu', help: 'Diyaliz, transplant veya Cr >2,26 mg/dL (>200 µmol/L)', type: 'yesno', pts: 1 },
+        { key: 'al', label: 'A — Anormal karaciğer fonksiyonu', help: 'Siroz veya bilirubin >2× ÜSN ile AST/ALT/ALP >3× ÜSN', type: 'yesno', pts: 1 },
+        { key: 's', label: 'S — İnme öyküsü', type: 'yesno', pts: 1 },
+        { key: 'b', label: 'B — Kanama öyküsü veya yatkınlığı', help: 'Önceki majör kanama veya anemi/koagülopati', type: 'yesno', pts: 1 },
+        { key: 'l', label: 'L — Labil INR', help: 'Yalnızca varfarin/VKA kullanıcılarında TTR <%60; DOAC/kullanmayanda Hayır', type: 'yesno', pts: 1 },
+        { key: 'e', label: 'E — İleri yaş (>65)', type: 'yesno', pts: 1 },
+        { key: 'd_med', label: 'D — Eş zamanlı kanama artırıcı ilaçlar', help: 'Antiplatelet (ASA/klopidogrel vb.) veya düzenli NSAİİ', type: 'yesno', pts: 1 },
+        { key: 'd_alc', label: 'D — Alkol kullanımı', help: '≥8 standart içki/hafta veya ağır alkol kullanımı', type: 'yesno', pts: 1 }
+      ]
+    },
+
+    /* ===================== SOLUNUM & ENFEKSİYON / SEPSİS ===================== */
+    {
+      id: 'curb65',
+      cat: 'resp',
+      catLabel: 'Solunum & Sepsis',
+      title: 'CURB-65 Skoru',
+      subtitle: 'Toplum kökenli pnömonide (TKP) mortalite ve yatış kararı',
+      keywords: 'pnomoni tkp cap zaturre ure bun solunum yatis ybu antibiyotik',
+      prereq: '<strong>Ön Koşul / Sınırlılık:</strong> İmmünsüprese, belirgin hipoksi (SpO₂ düşük), oral alım bozukluğu, aktif komorbidite veya sosyal destek yokluğunda düşük skor tek başına ayaktan takip için yeterli değildir.',
+      note: '<strong>Üre / BUN Dönüşüm Notu:</strong> 7 mmol/L üre ≈ <strong>42 mg/dL Üre</strong> ≈ <strong>19–20 mg/dL BUN</strong>. Türkiye\'de laboratuvar raporunun "Üre" mi yoksa "BUN" mu olduğunu mutlaka kontrol edin.',
+      source: 'Kaynak: Lim et al. 2003 (Thorax); BTS / TTD TKP yaklaşımları.',
+      evaluator: 'curb65',
+      maxPts: 5,
+      fields: [
+        { key: 'c', label: 'C — Yeni başlangıçlı konfüzyon', help: 'Zaman/yer/kişi dezoryantasyonu veya AMTS ≤8', type: 'yesno', pts: 1 },
+        { key: 'u', label: 'U — Üre yüksekliği', help: 'Üre >7 mmol/L (≈ Üre >42 mg/dL veya BUN >19–20 mg/dL)', type: 'yesno', pts: 1 },
+        { key: 'r', label: 'R — Solunum hızı ≥30/dk', type: 'yesno', pts: 1 },
+        { key: 'b', label: 'B — Düşük kan basıncı', help: 'Sistolik KB <90 mmHg VEYA Diyastolik KB ≤60 mmHg', type: 'yesno', pts: 1 },
+        { key: 'age65', label: '65 — Yaş ≥65', type: 'yesno', pts: 1 }
+      ]
+    },
+    {
+      id: 'news2',
+      cat: 'resp',
+      catLabel: 'Solunum & Sepsis',
+      title: 'NEWS2',
+      subtitle: 'Erken uyarı skoru (7 fizyolojik parametre)',
+      badge: 'RCP 2017',
+      keywords: 'erken uyari sepsis bozulma vital spo2 koah acvpu ates tansiyon',
+      prereq: '<strong>Ön Koşul:</strong> ≥16 yaş, gebe olmayan erişkinler içindir. <strong>Ölçek 2</strong> yalnızca hekim onaylı hiperkapnik solunum yetmezliğinde (hedef SpO₂ %88–92) kullanılır; diğer tüm hastalarda Ölçek 1 uygulanır.',
+      note: '<strong>Önemli Eşik Kuralı:</strong> Toplam 1–4 olsa bile <strong>tek herhangi bir parametrede 3 puan</strong> varsa "Düşük–Orta" risk sayılır ve acil hekim değerlendirmesi + saatlik izlem gerekir. Ölçek 2 seçiliyken SpO₂ ≥93% oda havasında 0 puan, ek O₂ altında ise sırasıyla +1 / +2 / +3 puan alır.',
+      source: 'Kaynak: Royal College of Physicians (RCP) NEWS2, 2017 (güncel standart).',
+      evaluator: 'news2',
+      maxPts: 20,
+      fields: [
+        { key: 'rr', label: 'Solunum hızı (/dk)', type: 'radio', compact: true, options: [
+          { v: 'le8', label: '≤ 8', pts: 3 },
+          { v: '9_11', label: '9 – 11', pts: 1 },
+          { v: '12_20', label: '12 – 20', pts: 0 },
+          { v: '21_24', label: '21 – 24', pts: 2 },
+          { v: 'ge25', label: '≥ 25', pts: 3 }
+        ]},
+        { key: 'o2', label: 'Oksijen desteği', type: 'radio', compact: true, help: 'Ölçek 2\'de SpO₂ puanını doğrudan etkiler', options: [
+          { v: 'air', label: 'Oda havası', pts: 0 },
+          { v: 'supp', label: 'Ek O₂ desteği', pts: 2 }
+        ]},
+        { key: 'spo2', label: 'SpO₂ (%)', type: 'radio', compact: true, dynamicSpo2: true, options: [] },
+        { key: 'sbp', label: 'Sistolik kan basıncı (mmHg)', type: 'radio', compact: true, options: [
+          { v: 'le90', label: '≤ 90', pts: 3 },
+          { v: '91_100', label: '91 – 100', pts: 2 },
+          { v: '101_110', label: '101 – 110', pts: 1 },
+          { v: '111_219', label: '111 – 219', pts: 0 },
+          { v: 'ge220', label: '≥ 220', pts: 3 }
+        ]},
+        { key: 'hr', label: 'Nabız (/dk)', type: 'radio', compact: true, options: [
+          { v: 'le40', label: '≤ 40', pts: 3 },
+          { v: '41_50', label: '41 – 50', pts: 1 },
+          { v: '51_90', label: '51 – 90', pts: 0 },
+          { v: '91_110', label: '91 – 110', pts: 1 },
+          { v: '111_130', label: '111 – 130', pts: 2 },
+          { v: 'ge131', label: '≥ 131', pts: 3 }
+        ]},
+        { key: 'loc', label: 'Bilinç düzeyi (ACVPU)', type: 'radio', options: [
+          { v: 'a', label: 'A — Uyanık (Alert)', pts: 0 },
+          { v: 'cvpu', label: 'C / V / P / U — Yeni konfüzyon, sesle/ağrıyla yanıt veya yanıtsız', pts: 3 }
+        ]},
+        { key: 'temp', label: 'Vücut ısısı (°C)', type: 'radio', compact: true, options: [
+          { v: 'le35', label: '≤ 35,0', pts: 3 },
+          { v: '35_1_36', label: '35,1 – 36,0', pts: 1 },
+          { v: '36_1_38', label: '36,1 – 38,0', pts: 0 },
+          { v: '38_1_39', label: '38,1 – 39,0', pts: 1 },
+          { v: 'ge39_1', label: '≥ 39,1', pts: 2 }
+        ]}
+      ]
+    },
+    {
+      id: 'qsofa',
+      cat: 'resp',
+      catLabel: 'Solunum & Sepsis',
+      title: 'qSOFA Skoru',
+      subtitle: 'Enfeksiyon şüphesinde yatak başı hızlı prognoz göstergesi',
+      badge: 'SSC 2021 Uyarı',
+      keywords: 'sepsis enfeksiyon qsofa sofa sok hipotansiyon bilinc solunum ssc sirs',
+      prereq: '<strong>KRİTİK KILAVUZ UYARISI (SSC 2021):</strong> qSOFA, düşük duyarlılık nedeniyle <strong>tek başına sepsis tarama veya dışlama aracı olarak ÖNERİLMEZ!</strong> 0 veya 1 puan sepsisi dışlamaz; NEWS2, SIRS, MEWS, klinik değerlendirme ve laktat/organ disfonksiyonu ile birlikte kullanılmalıdır.',
+      prereqDanger: true,
+      note: '<strong>Kullanım Notu:</strong> Şüpheli veya doğrulanmış enfeksiyonu olan erişkinlerde ≥2 puan, kötü prognoz ve YBÜ/mortalite riskinde belirgin artışa işaret eder; tam SOFA ve organ disfonksiyonu değerlendirmesini hızlandırır.',
+      source: 'Kaynak: Singer et al. 2016 (Sepsis-3, JAMA); Surviving Sepsis Campaign 2021.',
+      evaluator: 'qsofa',
+      maxPts: 3,
+      fields: [
+        { key: 'rr', label: 'Solunum hızı ≥22/dk', type: 'yesno', pts: 1 },
+        { key: 'sbp', label: 'Sistolik kan basıncı ≤100 mmHg', type: 'yesno', pts: 1 },
+        { key: 'gcs', label: 'Bilinç değişikliği (GKS <15)', type: 'yesno', pts: 1 }
+      ]
+    },
+    {
+      id: 'centor',
+      cat: 'resp',
+      catLabel: 'Solunum & Sepsis',
+      title: 'Centor / McIsaac Skoru',
+      subtitle: 'Akut tonsillofarenjitte Grup A streptokok (GAS) olasılığı',
+      keywords: 'bogaz agrisi farenjit tonsillit gas streptokok antibiyotik eksuda',
+      prereq: '<strong>Ön Koşul / İstisna:</strong> İmmünsüprese hastalar, akut romatizmal ateş öyküsü, peritonsiller abse bulguları veya salgın durumunda skor tek başına antibiyotik kararını belirlemez.',
+      note: '<strong>Eşik Notu:</strong> ≤1 puanda test/antibiyotik önerilmez. 2–3 puanda hızlı antijen testi (RADT)/boğaz kültürü; ≥4 puanda test teyidi veya ulusal/yerel protokole göre ampirik tedavi değerlendirilir.',
+      source: 'Kaynak: Centor et al. 1981; McIsaac et al. 1998 (CMAJ); IDSA / ESCMID farenjit kılavuzları.',
+      evaluator: 'centor',
+      maxPts: 5,
+      fields: [
+        { key: 'fever', label: 'Ateş öyküsü (>38 °C)', type: 'yesno', pts: 1 },
+        { key: 'nocough', label: 'Öksürük yokluğu', type: 'yesno', pts: 1 },
+        { key: 'nodes', label: 'Hassas ön (anterior) servikal lenfadenopati', type: 'yesno', pts: 1 },
+        { key: 'tonsils', label: 'Tonsiller şişlik veya eksüda', type: 'yesno', pts: 1 },
+        {
+          key: 'age', label: 'Yaş (McIsaac düzeltmesi)', type: 'radio', compact: true,
+          options: [
+            { v: 'u15', label: '3 – 14 yaş (pediatrik ref.)', pts: 1 },
+            { v: '15_44', label: '15 – 44 yaş', pts: 0 },
+            { v: 'ge45', label: '≥ 45 yaş', pts: -1 }
+          ]
+        }
+      ]
+    },
+
+    /* ===================== TRAVMA & ORTOPEDİ ===================== */
+    {
+      id: 'ottawa-ankle',
+      cat: 'trauma',
+      catLabel: 'Travma & Ortopedi',
+      title: 'Ottawa Ayak Bileği & Ayak',
+      subtitle: 'Akut yaralanmada kırık dışlama ve grafi gereksinimi',
+      keywords: 'burkulma malleol navikuler metatars ayak bilegi rontgen grafi kirik',
+      prereq: '<strong>Dışlama / Ön Koşul:</strong> Künt akut travma (≤10 gün), iskelet matürasyonu tamamlanmış erişkin, uyanık/kooperasyonlu hasta. İntoksikasyon, bilinç değişikliği, nöropati/duyu kaybı veya dikkat dağıtan ağrılı yaralanmada uygulanamaz.',
+      prereqGate: {
+        question: 'Ön koşul onayı: Akut künt travma, erişkin ve dışlama kriteri YOK mu?',
+        yesLabel: 'Evet (Uygun)',
+        noLabel: 'Hayır (Dışlama var)',
+        blockedMsg: 'Dışlama kriteri bulunduğundan Ottawa Ayak Bileği/Ayak kuralları güvenle uygulanamaz; klinik ve radyolojik değerlendirme gerekir.'
+      },
+      note: '<strong>Bölge Seçimi:</strong> Aşağıdan yalnızca ağrı olan bölgeyi seçebilirsiniz (varsayılan: her ikisi). <em>"4 adım yürüyememe"</em> = topallayarak da olsa desteksiz 4 adım atamama (hem olay anında hem acilde).',
+      source: 'Kaynak: Stiell et al. 1992 / 1994 (Ann Emerg Med / JAMA).',
+      evaluator: 'ottawa-ankle',
+      fields: [
+        { key: 'm_lat', group: 'ankle', label: 'Lateral malleol distal 6 cm arka kenar/uçta kemik hassasiyeti', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'm_med', group: 'ankle', label: 'Medial malleol distal 6 cm arka kenar/uçta kemik hassasiyeti', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'm_walk', group: 'ankle', label: 'Olay anında VE acilde 4 adım ağırlık vererek yürüyememe (ayak bileği)', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'f_nav', group: 'midfoot', label: 'Naviküler kemik üzerinde hassasiyet', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'f_mt5', group: 'midfoot', label: '5. metatars bazisinde hassasiyet', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'f_walk', group: 'midfoot', label: 'Olay anında VE acilde 4 adım ağırlık vererek yürüyememe (orta ayak)', type: 'yesno', pts: 1, warnYes: true }
+      ]
+    },
+    {
+      id: 'ottawa-knee',
+      cat: 'trauma',
+      catLabel: 'Travma & Ortopedi',
+      title: 'Ottawa Diz Kuralı',
+      subtitle: 'Akut künt diz travmasında grafi gereksinimi',
+      keywords: 'diz patella fibula fleksiyon rontgen grafi kirik travma',
+      prereq: '<strong>Dışlama / Ön Koşul:</strong> ≥18 yaş akut künt diz travması. Penetran yara, bilinç değişikliği, intoksikasyon, nöropati, multitravma veya izole yüzeyel cilt yaralanması dışındaki özel durumlarda kural dışı değerlendirme gerekir.',
+      prereqGate: {
+        question: 'Ön koşul onayı: ≥18 yaş, akut künt travma ve dışlama kriteri YOK mu?',
+        yesLabel: 'Evet (Uygun)',
+        noLabel: 'Hayır (Dışlama var)',
+        blockedMsg: 'Dışlama kriteri bulunduğundan Ottawa Diz Kuralı uygulanamaz; klinik yargı ve görüntüleme ile ilerleyin.'
+      },
+      note: '<strong>Not:</strong> Herhangi 1 kriter Evet ise diz grafisi önerilir. 5 kriter de Hayır ise kırık olasılığı çok düşüktür (duyarlılık ~%97–99).',
+      source: 'Kaynak: Stiell et al. 1995 / 1997 (Ann Emerg Med / JAMA).',
+      evaluator: 'ottawa-knee',
+      fields: [
+        { key: 'age55', label: 'Yaş ≥55', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'patella', label: 'İzole patella hassasiyeti', help: 'Patella dışında başka kemik hassasiyeti yokken', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'fibula', label: 'Fibula başı hassasiyeti', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'flex90', label: 'Dizi 90° fleksiyona getirememe', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'walk4', label: 'Olay anında VE acilde 4 adım yürüyememe', help: 'Topallayarak da olsa her iki bacağa ağırlık vererek 4 adım atamama', type: 'yesno', pts: 1, warnYes: true }
+      ]
+    },
+    {
+      id: 'nexus',
+      cat: 'trauma',
+      catLabel: 'Travma & Ortopedi',
+      title: 'NEXUS Servikal Kuralı',
+      subtitle: 'Künt travmada servikal omurga görüntüleme gereksinimi',
+      keywords: 'servikal boyun c-spine bt grafi travma orta hat fokal norolojik',
+      prereq: '<strong>Ön Koşul / Uyarı:</strong> Akut künt travmalı erişkinler içindir. Penetran travmada kullanılmaz. <strong>&gt;65 yaş</strong> hastalarda duyarlılık düşebileceği için düşük eşikle servikal BT değerlendirmesi önerilir.',
+      prereqGate: {
+        question: 'Ön koşul onayı: Akut künt travmalı erişkin mi (penetran travma yok)?',
+        yesLabel: 'Evet (Künt)',
+        noLabel: 'Hayır (Penetran/Özel)',
+        blockedMsg: 'NEXUS penetran travma veya uygunsuz senaryoda kullanılamaz; doğrudan travma görüntüleme protokolünü uygulayın.'
+      },
+      note: '<strong>Not:</strong> Mümkünse güçlü analjezi öncesinde değerlendirin. 5 kriterin <strong>tümü Hayır</strong> ise servikal omurga klinik olarak düşük risklidir; ≥1 Evet ise immobilizasyon + görüntüleme gerekir.',
+      source: 'Kaynak: Hoffman et al. 2000 (NEJM).',
+      evaluator: 'nexus',
+      fields: [
+        { key: 'midline', label: 'Posterior orta hat servikal hassasiyet', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'deficit', label: 'Fokal nörolojik defisit', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'alert', label: 'Bilinç / uyanıklık düzeyinde değişiklik', help: 'GKS <15 veya oryantasyon bozukluğu', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'intox', label: 'İntoksikasyon bulgusu', help: 'Alkol veya madde etkisi şüphesi', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'distract', label: 'Dikkat dağıtan ağrılı yaralanma', help: 'Uzun kemik kırığı, visseral yaralanma, geniş yanık vb.', type: 'yesno', pts: 1, warnYes: true }
+      ]
+    },
+    {
+      id: 'cchr',
+      cat: 'trauma',
+      catLabel: 'Travma & Ortopedi',
+      title: 'Kanada Kafa BT (CCHR)',
+      subtitle: 'Minör kafa travmasında kafa BT gereksinimi',
+      keywords: 'cchr canadian ct head rule kafa travmasi beyin bt tomografi antikoagulan',
+      prereq: '<strong>ZORUNLU ÖN KOŞUL &amp; DIŞLAMALAR:</strong> Yalnızca <strong>GKS 13–15</strong> olan ve <strong>şahitli bilinç kaybı, kesin amnezi veya şahitli dezoryantasyon</strong> bulunan hastalarda geçerlidir. <strong>Yaş &lt;16, antikoagülan/kanama bozukluğu, travma sonrası nöbet, fokal defisit veya penetran yaralanma</strong> varsa CCHR KULLANILAMAZ — düşük eşikle BT değerlendirilir!',
+      prereqGate: {
+        question: 'Ön koşul var (GKS 13–15 + bilinç kaybı/amnezi/dezoryantasyon) VE tüm dışlamalar (yaş <16, antikoagülan, nöbet, fokal defisit) YOK mu?',
+        yesLabel: 'Evet (CCHR Uygun)',
+        noLabel: 'Hayır (Dışlama / Ön Koşul Yok)',
+        blockedMsg: 'Dışlama kriteri bulunduğundan veya ön koşul karşılanmadığından CCHR uygulanamaz. Antikoagülan/kanama bozukluğu, nöbet, fokal defisit veya yaş <16 durumunda ilgili protokole göre kafa BT değerlendirin.'
+      },
+      note: '<strong>Tehlikeli mekanizma tanımı:</strong> Yayaya motorlu araç çarpması, araçtan fırlama veya &gt;1 metre / &gt;5 basamaktan düşme.',
+      source: 'Kaynak: Stiell et al. 2001 (Lancet — Canadian CT Head Rule).',
+      evaluator: 'cchr',
+      fields: [
+        { key: 'hr_gcs', group: 'high', label: 'Travmadan 2 saat sonra GKS <15', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'hr_open', group: 'high', label: 'Açık veya çökme kafatası kırığı şüphesi', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'hr_basal', group: 'high', label: 'Kafa tabanı kırığı bulgusu', help: 'Hemotimpanum, rakun gözü, Battle bulgusu, BOS otore/rinore', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'hr_vomit', group: 'high', label: '≥2 kez kusma', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'hr_age65', group: 'high', label: 'Yaş ≥65', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'mr_amnesia', group: 'mod', label: 'Olay öncesine ait ≥30 dakika retrograd amnezi', type: 'yesno', pts: 1, warnYes: true },
+        { key: 'mr_mech', group: 'mod', label: 'Tehlikeli mekanizma', help: 'Yayaya araç çarpması, araçtan fırlama, >1 m veya >5 basamak düşme', type: 'yesno', pts: 1, warnYes: true }
+      ]
+    },
+
+    /* ===================== NÖROLOJİ, CERRAHİ & GİS ===================== */
+    {
+      id: 'gcs',
+      cat: 'neuro_gi',
+      catLabel: 'Nöro, Cerrahi & GİS',
+      title: 'GKS (Glasgow Koma Skalası)',
+      subtitle: 'E / V / M ayrı değerlendirme (NT ve entübe korumalı)',
+      keywords: 'gks gcs glasgow koma bilinc entube sedasyon motor sozel goz',
+      prereq: '<strong>Değerlendirme Uyarısı:</strong> Sedasyon, nöromüsküler bloker, alkol/madde intoksikasyonu, hipotermi veya hipoglisemi skoru yapay olarak düşürebilir; epikrize mutlaka eşlik eden etkeni yazın.',
+      note: '<strong>NT / Entübe (T) Kuralı:</strong> Değerlendirilemeyen bileşenleri asla "1" sayıp toplamı düşürmeyin. Örneğin E4 + VT + M6 = <strong>10T (E4 VT M6)</strong> olarak raporlanır; NT/T bileşeni varken klasik hafif/orta/ağır sınıfı otomatik atanmaz.',
+      source: 'Kaynak: Teasdale & Jennett 1974; yapılandırılmış güncel GCS-40 değerlendirme ilkeleri.',
+      evaluator: 'gcs',
+      maxPts: 15,
+      fields: [
+        { key: 'e', label: 'E — Göz Açma (Eye)', type: 'radio', options: [
+          { v: '4', label: 'Spontan açıyor', pts: 4 },
+          { v: '3', label: 'Sesli uyaranla açıyor', pts: 3 },
+          { v: '2', label: 'Ağrılı uyaranla açıyor (basınç)', pts: 2 },
+          { v: '1', label: 'Yanıt yok', pts: 1 },
+          { v: 'NT', label: 'NT — Değerlendirilemiyor (ör. ciddi periorbital ödem)', pts: null }
+        ]},
+        { key: 'v', label: 'V — Sözel Yanıt (Verbal)', type: 'radio', options: [
+          { v: '5', label: 'Oryante', pts: 5 },
+          { v: '4', label: 'Konfüze', pts: 4 },
+          { v: '3', label: 'Uygunsuz / anlamsız kelimeler', pts: 3 },
+          { v: '2', label: 'Anlaşılmaz sesler', pts: 2 },
+          { v: '1', label: 'Yanıt yok', pts: 1 },
+          { v: 'T', label: 'T — Entübe / Trakeostomili (sözel değerlendirilemez)', pts: null },
+          { v: 'NT', label: 'NT — Değerlendirilemiyor (ör. ağır afazi / engel)', pts: null }
+        ]},
+        { key: 'm', label: 'M — Motor Yanıt (Motor)', type: 'radio', options: [
+          { v: '6', label: 'Emirlere uyuyor', pts: 6 },
+          { v: '5', label: 'Ağrıyı lokalize ediyor', pts: 5 },
+          { v: '4', label: 'Normal fleksiyon (ağrıdan çekme)', pts: 4 },
+          { v: '3', label: 'Anormal fleksiyon (dekortike)', pts: 3 },
+          { v: '2', label: 'Ekstansiyon (deserebre)', pts: 2 },
+          { v: '1', label: 'Yanıt yok', pts: 1 },
+          { v: 'NT', label: 'NT — Değerlendirilemiyor (ör. nöromüsküler bloker / paralizi)', pts: null }
+        ]}
+      ]
+    },
+    {
+      id: 'abcd2',
+      cat: 'neuro_gi',
+      catLabel: 'Nöro, Cerrahi & GİS',
+      title: 'ABCD² Skoru',
+      subtitle: 'GİA (TIA) sonrası erken inme risk tahmini',
+      keywords: 'tia gia gecici iskemik atak inme stroke noroloji karotis',
+      prereq: '<strong>Güncel Kılavuz Uyarısı:</strong> AHA/ASA, ESO ve NICE kılavuzları ABCD² skorunu <strong>tek başına taburculuk veya triyaj için yeterli görmez</strong>! Düşük skorda bile ciddi karotis darlığı, kardiyoembolizm veya akut DWI lezyonu bulunabilir.',
+      note: '<strong>Yaklaşım:</strong> Tüm şüpheli GİA olgularında erken beyin/vasküler görüntüleme, EKG/ritim değerlendirmesi ve ikincil koruma (nöroloji eşliğinde) planlanır.',
+      source: 'Kaynak: Johnston et al. 2007 (Lancet); ESO 2021 / AHA-ASA GİA yaklaşımları.',
+      evaluator: 'abcd2',
+      maxPts: 7,
+      fields: [
+        { key: 'a', label: 'A — Yaş ≥60', type: 'yesno', pts: 1 },
+        { key: 'b', label: 'B — İlk ölçülen kan basıncı ≥140/90 mmHg', type: 'yesno', pts: 1 },
+        { key: 'c', label: 'C — Klinik özellikler', type: 'radio', options: [
+          { v: '0', label: 'Diğer semptomlar (izole duyu kaybı, görsel vb.)', pts: 0 },
+          { v: '1', label: 'Güçsüzlük olmadan konuşma bozukluğu', pts: 1 },
+          { v: '2', label: 'Tek taraflı motor güçsüzlük', pts: 2 }
+        ]},
+        { key: 'd1', label: 'D — Semptom süresi', type: 'radio', compact: true, options: [
+          { v: '0', label: '< 10 dk', pts: 0 },
+          { v: '1', label: '10 – 59 dk', pts: 1 },
+          { v: '2', label: '≥ 60 dk', pts: 2 }
+        ]},
+        { key: 'd2', label: 'D — Diabetes mellitus', type: 'yesno', pts: 1 }
+      ]
+    },
+    {
+      id: 'alvarado',
+      cat: 'neuro_gi',
+      catLabel: 'Nöro, Cerrahi & GİS',
+      title: 'Alvarado (MANTRELS)',
+      subtitle: 'Akut apandisit klinik olasılık skoru',
+      keywords: 'apandisit karin agrisi sag alt kadran mcburney lokositoz cerrahi rebound',
+      prereq: '<strong>Ön Koşul / Sınırlılık:</strong> Kadınlarda (jinekolojik ayırıcı tanı), gebelerde ve yaşlılarda duyarlılık/özgüllük düşüktür; görüntüleme (USG/BT) eşiği düşük tutulmalıdır.',
+      note: '<strong>Eşik Notu:</strong> 0–4 düşük olasılık; 5–6 şüpheli (gözlem + görüntüleme); 7–8 yüksek olasılık; 9–10 çok yüksek olasılık (cerrahi konsültasyon).',
+      source: 'Kaynak: Alvarado 1986 (Ann Emerg Med); WSES Akut Apandisit Kılavuzu.',
+      evaluator: 'alvarado',
+      maxPts: 10,
+      fields: [
+        { key: 'm', label: 'M — Ağrının sağ alt kadrana migrasyonu', type: 'yesno', pts: 1 },
+        { key: 'a', label: 'A — Anoreksi (iştahsızlık)', type: 'yesno', pts: 1 },
+        { key: 'n', label: 'N — Bulantı veya kusma', type: 'yesno', pts: 1 },
+        { key: 't', label: 'T — Sağ alt kadran (McBurney) hassasiyeti', type: 'yesno', pts: 2 },
+        { key: 'r', label: 'R — Rebound hassasiyeti', type: 'yesno', pts: 1 },
+        { key: 'e', label: 'E — Ateş (≥37,3 °C)', type: 'yesno', pts: 1 },
+        { key: 'l', label: 'L — Lökositoz (>10.000/mm³)', type: 'yesno', pts: 2 },
+        { key: 's', label: 'S — Sola kayma (nötrofili >%75)', type: 'yesno', pts: 1 }
+      ]
+    },
+    {
+      id: 'gbs',
+      cat: 'neuro_gi',
+      catLabel: 'Nöro, Cerrahi & GİS',
+      title: 'Glasgow-Blatchford (GBS)',
+      subtitle: 'Üst GİS kanamasında müdahale riski ve triyaj',
+      keywords: 'gis kanama melena hematemez endoskopi hemoglobin ure bun senkop',
+      prereq: '<strong>Ön Koşul:</strong> Akut üst GİS kanaması şüphesiyle başvuran erişkinler. Aktif masif kanama/şokta skor beklenmeden resüsitasyon, IV erişim ve acil gastroenteroloji konsültasyonu başlatılır.',
+      note: '<strong>Üre / BUN ve Eşik Notu:</strong> Laboratuvar birimini yukarıdan seçebilirsiniz. ESGE 2021 kılavuzu <strong>GBS ≤1</strong>\'i çok düşük risk kabul etse de Türkiye\'de ayaktan endoskopi kararı mutlaka kurum protokolü, komorbidite ve sosyal erişim dikkate alınarak verilir.',
+      source: 'Kaynak: Blatchford et al. 2000 (Lancet); ESGE 2021 & ACG 2021 Üst GİS Kanama Kılavuzları.',
+      evaluator: 'gbs',
+      maxPts: 23,
+      fields: [
+        { key: 'sex', label: 'Cinsiyet (Hb eşikleri için zorunlu)', type: 'radio', compact: true, options: [
+          { v: 'male', label: 'Erkek', pts: 0 },
+          { v: 'female', label: 'Kadın', pts: 0 }
+        ]},
+        { key: 'urea', label: 'Üre / BUN düzeyi', type: 'radio', dynamicUrea: true, options: [] },
+        { key: 'hb', label: 'Hemoglobin (g/dL)', type: 'radio', dynamicHb: true, options: [] },
+        { key: 'sbp', label: 'Sistolik kan basıncı (mmHg)', type: 'radio', compact: true, options: [
+          { v: 'ge110', label: '≥ 110', pts: 0 },
+          { v: '100_109', label: '100 – 109', pts: 1 },
+          { v: '90_99', label: '90 – 99', pts: 2 },
+          { v: 'lt90', label: '< 90', pts: 3 }
+        ]},
+        { key: 'hr100', label: 'Nabız ≥100/dk', type: 'yesno', pts: 1 },
+        { key: 'melena', label: 'Melena ile başvuru', type: 'yesno', pts: 1 },
+        { key: 'syncope', label: 'Senkop ile başvuru', type: 'yesno', pts: 2 },
+        { key: 'liver', label: 'Karaciğer hastalığı (öykü veya klinik bulgu)', type: 'yesno', pts: 2 },
+        { key: 'hf', label: 'Kalp yetmezliği (öykü veya klinik bulgu)', type: 'yesno', pts: 2 }
+      ]
+    }
+  ];
+
+  /* ===================== IN-MEMORY STATE ONLY (NO PATIENT DATA IN STORAGE) ===================== */
+  var state = {};          // { scoreId: { gate: 'yes'|'no'|null, values: {}, mode: {} } }
+  var openCards = {};      // { scoreId: true/false }
+  var activeCategory = 'all';
+  var searchQuery = '';
+  var favorites = [];      // persisted IDs only
+  var toastTimer = null;
+
+  var SCORE_MAP = {};
+  for (var si = 0; si < SCORES.length; si++) {
+    SCORE_MAP[SCORES[si].id] = SCORES[si];
+  }
+
+  function getScoreState(id) {
+    if (!state[id]) {
+      state[id] = {
+        gate: null,
+        values: {},
+        mode: {
+          news2Scale: 'scale1',
+          ottawaRegion: 'both',
+          gbsUnit: 'urea_mg'
+        }
+      };
+    }
+    return state[id];
+  }
+
+  /* ===================== SAFE STORAGE (THEME + FAVORITES ONLY) ===================== */
+  function loadTheme() {
+    var t = null;
+    try {
+      t = window.localStorage.getItem(STORAGE_THEME);
+    } catch (e) {
+      t = null;
+    }
+    if (t !== 'dark' && t !== 'light') {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        t = 'dark';
+      } else {
+        t = 'light';
+      }
+    }
+    applyTheme(t, false);
+  }
+
+  function applyTheme(t, persist) {
+    document.documentElement.setAttribute('data-theme', t);
+    var meta = document.getElementById('themeColorMeta');
+    if (meta) {
+      meta.setAttribute('content', t === 'dark' ? '#082B2F' : '#0B4F55');
+    }
+    var icon = document.getElementById('themeIcon');
+    if (icon) {
+      icon.textContent = (t === 'dark') ? '☀️' : '🌙';
+    }
+    if (persist) {
+      try {
+        window.localStorage.setItem(STORAGE_THEME, t);
+      } catch (e) {}
+    }
+  }
+
+  function loadFavorites() {
+    favorites = [];
+    try {
+      var raw = window.localStorage.getItem(STORAGE_FAVS);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.length === 'number') {
+          for (var i = 0; i < parsed.length; i++) {
+            var fid = String(parsed[i]);
+            if (SCORE_MAP[fid] && favorites.indexOf(fid) === -1) {
+              favorites.push(fid);
+            }
+          }
+        }
+      }
+    } catch (e) {
+      favorites = [];
+    }
+  }
+
+  function saveFavorites() {
+    try {
+      window.localStorage.setItem(STORAGE_FAVS, JSON.stringify(favorites));
+    } catch (e) {}
+  }
+
+  function isFav(id) {
+    return favorites.indexOf(id) !== -1;
+  }
+
+  function toggleFav(id) {
+    var idx = favorites.indexOf(id);
+    if (idx === -1) {
+      favorites.push(id);
+      showToast('Favorilere eklendi', false);
+    } else {
+      favorites.splice(idx, 1);
+      showToast('Favorilerden çıkarıldı', false);
+    }
+    saveFavorites();
+    if (activeCategory === 'fav') {
+      renderCards();
+    } else {
+      var btn = document.getElementById('fav-' + id);
+      if (btn) {
+        btn.className = isFav(id) ? 'fav-btn is-fav' : 'fav-btn';
+        btn.textContent = isFav(id) ? '★' : '☆';
+        btn.setAttribute('aria-label', isFav(id) ? 'Favorilerden çıkar' : 'Favorilere ekle');
+      }
+    }
+  }
+
+  /* ===================== TURKISH NORMALIZATION (ES5 SAFE) ===================== */
+  function trNormalize(str) {
+    if (!str) {
+      return '';
+    }
+    var s = String(str);
+    try {
+      s = s.toLocaleLowerCase('tr-TR');
+    } catch (e) {
+      s = s.toLowerCase();
+    }
+    var rules = [
+      [/ç/g, 'c'],
+      [/ğ/g, 'g'],
+      [/ı/g, 'i'],
+      [/i\u0307/g, 'i'],
+      [/ö/g, 'o'],
+      [/ş/g, 's'],
+      [/ü/g, 'u'],
+      [/â/g, 'a'],
+      [/î/g, 'i'],
+      [/û/g, 'u'],
+      [/[éèêë]/g, 'e'],
+      [/[áàäã]/g, 'a'],
+      [/[₂²]/g, '2'],
+      [/[₃³]/g, '3'],
+      [/₀/g, '0'],
+      [/₁/g, '1'],
+      [/[–—]/g, '-']
+    ];
+    for (var i = 0; i < rules.length; i++) {
+      s = s.replace(rules[i][0], rules[i][1]);
+    }
+    return s.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtNum(n) {
+    var r = Math.round(n * 10) / 10;
+    return String(r);
+  }
+
+  function showToast(msg, isWarn) {
+    var el = document.getElementById('toast');
+    if (!el) {
+      return;
+    }
+    el.textContent = msg;
+    el.className = isWarn ? 'toast warn show' : 'toast show';
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+    }
+    toastTimer = setTimeout(function () {
+      el.className = isWarn ? 'toast warn' : 'toast';
+    }, 2400);
+  }
+
+  function copyText(text, isPartial) {
+    function done(ok) {
+      if (ok) {
+        if (isPartial) {
+          showToast('Eksik veri uyarısıyla kopyalandı — tamamlamadan karar vermeyin.', true);
+        } else {
+          showToast('Epikriz notu panoya kopyalandı', false);
+        }
+      } else {
+        showToast('Kopyalanamadı — metni elle seçin', true);
+      }
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        var p = navigator.clipboard.writeText(text);
+        if (p && typeof p.then === 'function') {
+          p.then(function () {
+            done(true);
+          }, function () {
+            fallbackCopy(text, done);
+          });
+          return;
+        }
+      } catch (e) {
+        fallbackCopy(text, done);
+        return;
+      }
+    }
+    fallbackCopy(text, done);
+  }
+
+  function fallbackCopy(text, cb) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      cb(!!ok);
+    } catch (e) {
+      cb(false);
+    }
+  }
+
+  /* ===================== DYNAMIC OPTIONS HELPERS ===================== */
+  function getNews2Spo2Options(scale, o2Val) {
+    if (scale === 'scale2') {
+      var onO2 = (o2Val === 'supp');
+      return [
+        { v: 'le83', label: '≤ %83', pts: 3 },
+        { v: '84_85', label: '%84 – 85', pts: 2 },
+        { v: '86_87', label: '%86 – 87', pts: 1 },
+        { v: '88_92', label: '%88 – 92', pts: 0 },
+        { v: '93_94', label: onO2 ? '%93 – 94 (Ek O₂)' : '%93 – 94 (Oda havası)', pts: onO2 ? 1 : 0 },
+        { v: '95_96', label: onO2 ? '%95 – 96 (Ek O₂)' : '%95 – 96 (Oda havası)', pts: onO2 ? 2 : 0 },
+        { v: 'ge97', label: onO2 ? '≥ %97 (Ek O₂)' : '≥ %97 (Oda havası)', pts: onO2 ? 3 : 0 }
+      ];
+    }
+    return [
+      { v: 'le91', label: '≤ %91', pts: 3 },
+      { v: '92_93', label: '%92 – 93', pts: 2 },
+      { v: '94_95', label: '%94 – 95', pts: 1 },
+      { v: 'ge96', label: '≥ %96', pts: 0 }
+    ];
+  }
+
+  function getGbsHbOptions(sex) {
+    if (sex === 'female') {
+      return [
+        { v: 'f_ge12', label: '≥ 12,0 g/dL', pts: 0 },
+        { v: 'f_10_119', label: '10,0 – 11,9 g/dL', pts: 1 },
+        { v: 'f_lt10', label: '< 10,0 g/dL', pts: 6 }
+      ];
+    }
+    if (sex === 'male') {
+      return [
+        { v: 'm_ge13', label: '≥ 13,0 g/dL', pts: 0 },
+        { v: 'm_12_129', label: '12,0 – 12,9 g/dL', pts: 1 },
+        { v: 'm_10_119', label: '10,0 – 11,9 g/dL', pts: 3 },
+        { v: 'm_lt10', label: '< 10,0 g/dL', pts: 6 }
+      ];
+    }
+    return [];
+  }
+
+  function getFieldOptions(score, field, st) {
+    if (field.dynamicSpo2) {
+      return getNews2Spo2Options(st.mode.news2Scale, st.values.o2);
+    }
+    if (field.dynamicUrea) {
+      return GBS_UREA_OPTIONS[st.mode.gbsUnit] || GBS_UREA_OPTIONS.urea_mg;
+    }
+    if (field.dynamicHb) {
+      return getGbsHbOptions(st.values.sex);
+    }
+    return field.options || [];
+  }
+
+  function getActiveFields(score, st) {
+    if (score.id === 'ottawa-ankle') {
+      var region = st.mode.ottawaRegion || 'both';
+      var out = [];
+      for (var i = 0; i < score.fields.length; i++) {
+        var f = score.fields[i];
+        if (region === 'both' || f.group === region) {
+          out.push(f);
+        }
+      }
+      return out;
+    }
+    return score.fields;
+  }
+
+  /* ===================== CLINICAL EVALUATION ENGINE ===================== */
+  function collectStandard(score, st) {
+    var active = getActiveFields(score, st);
+    var total = 0;
+    var answered = 0;
+    var missing = [];
+    var breakdown = [];
+    var maxSingle = 0;
+
+    for (var i = 0; i < active.length; i++) {
+      var f = active[i];
+      var val = st.values[f.key];
+
+      if (f.type === 'yesno') {
+        if (val === 'yes' || val === 'no') {
+          answered++;
+          if (val === 'yes') {
+            total += f.pts;
+            if (f.pts > maxSingle) {
+              maxSingle = f.pts;
+            }
+            var sign = f.pts >= 0 ? '+' : '';
+            breakdown.push(shortLabel(f.label) + ' ' + sign + fmtNum(f.pts));
+          }
+        } else {
+          missing.push(f.key);
+        }
+      } else if (f.type === 'radio') {
+        var opts = getFieldOptions(score, f, st);
+        var matched = null;
+        for (var j = 0; j < opts.length; j++) {
+          if (opts[j].v === val) {
+            matched = opts[j];
+            break;
+          }
+        }
+        if (matched) {
+          answered++;
+          if (matched.pts !== null && typeof matched.pts === 'number') {
+            total += matched.pts;
+            if (matched.pts > maxSingle) {
+              maxSingle = matched.pts;
+            }
+            if (matched.pts !== 0) {
+              var s2 = matched.pts >= 0 ? '+' : '';
+              breakdown.push(shortLabel(f.label) + ': ' + s2 + fmtNum(matched.pts));
+            }
+          }
+        } else {
+          missing.push(f.key);
+        }
+      }
+    }
+
+    return {
+      total: Math.round(total * 10) / 10,
+      answered: answered,
+      required: active.length,
+      missing: missing,
+      breakdown: breakdown,
+      maxSingle: maxSingle
+    };
+  }
+
+  function shortLabel(lbl) {
+    var s = lbl.replace(/\s*\(.*?\)/g, '');
+    if (s.length > 34) {
+      return s.substring(0, 32) + '…';
+    }
+    return s;
+  }
+
+  function evalScore(score) {
+    var st = getScoreState(score.id);
+
+    /* Prerequisite gate check */
+    if (score.prereqGate && st.gate === 'no') {
+      return {
+        status: 'blocked',
+        pill: 'Uygulanamaz',
+        scoreText: 'Kural dışı',
+        riskClass: 'Ön koşul / dışlama nedeniyle uygulanamaz',
+        detail: score.prereqGate.blockedMsg,
+        alt: '',
+        breakdown: '',
+        copyText: score.title + ': UYGULANAMAZ — ' + score.prereqGate.blockedMsg,
+        isPartial: true
+      };
+    }
+
+    var needGate = !!(score.prereqGate && st.gate !== 'yes');
+
+    /* Special: GCS */
+    if (score.evaluator === 'gcs') {
+      return evalGcs(score, st);
+    }
+
+    /* Special: NEWS2 (check Ölçek 2 + Ek O₂ coupling) */
+    if (score.evaluator === 'news2') {
+      return evalNews2(score, st);
+    }
+
+    /* Special: GBS */
+    if (score.evaluator === 'gbs') {
+      return evalGbs(score, st);
+    }
+
+    /* Special: Ottawa Ankle */
+    if (score.evaluator === 'ottawa-ankle') {
+      return evalOttawaAnkle(score, st, needGate);
+    }
+
+    /* Special: Ottawa Knee / NEXUS / PERC / CCHR */
+    if (score.evaluator === 'perc') {
+      return evalPerc(score, st, needGate);
+    }
+    if (score.evaluator === 'ottawa-knee') {
+      return evalBinaryRule(score, st, needGate, {
+        negTitle: 'Grafi genellikle gerekmez',
+        negDetail: 'Ön koşul uygun ve 5 kriterin tamamı Hayır. Kırık olasılığı çok düşüktür; klinik izlem ve geri dönüş uyarılarıyla değerlendirin.',
+        posTitle: 'Diz grafisi endike',
+        posDetail: 'En az 1 Ottawa Diz kriteri pozitif olduğundan diz grafisi önerilir.',
+        negPill: 'Düşük (0/5)',
+        posPillPrefix: 'Grafi ('
+      });
+    }
+    if (score.evaluator === 'nexus') {
+      return evalBinaryRule(score, st, needGate, {
+        negTitle: 'Düşük risk — Klinik olarak temizlenebilir',
+        negDetail: 'Ön koşul uygun ve 5 kriterin tamamı Hayır. Rutin servikal görüntüleme genellikle önerilmez (>65 yaşta düşük eşikle BT düşünün).',
+        posTitle: 'Görüntüleme gerekir',
+        posDetail: 'En az 1 NEXUS kriteri pozitif. Servikal immobilizasyonu sürdürerek yerel protokole göre servikal görüntüleme (çoğunlukla BT) planlayın.',
+        negPill: 'Düşük (0/5)',
+        posPillPrefix: 'Görüntüleme ('
+      });
+    }
+    if (score.evaluator === 'cchr') {
+      return evalCchr(score, st, needGate);
+    }
+
+    /* Standard additive scores */
+    var c = collectStandard(score, st);
+    var brStr = c.breakdown.length ? c.breakdown.join(', ') : 'Pozitif/puanlı kriter yok';
+
+    if (c.missing.length > 0) {
+      return makeIncomplete(score, c.answered, c.required, c.total, c.missing.length, false, brStr);
+    }
+
+    var t = c.total;
+    var res = {
+      status: 'low',
+      pill: fmtNum(t) + ' puan',
+      scoreText: fmtNum(t) + (score.maxPts ? ' / ' + fmtNum(score.maxPts) : '') + ' puan',
+      riskClass: '',
+      detail: '',
+      alt: '',
+      breakdown: 'Katkı: ' + brStr,
+      copyText: '',
+      isPartial: false
+    };
+
+    if (score.evaluator === 'heart') {
+      if (t <= 3) {
+        res.status = 'low';
+        res.riskClass = 'Düşük Risk (6 haftalık MACE ~%0,9–1,7)';
+        res.detail = 'Düşük risk; seri troponin/yerel hızlı dışlama protokolü ve klinik yargı ile erken taburculuk ve poliklinik takibi değerlendirilir.';
+      } else if (t <= 6) {
+        res.status = 'mod';
+        res.riskClass = 'Orta Risk (6 haftalık MACE ~%12–16,6)';
+        res.detail = 'Gözlem / yatış, seri troponin, EKG takibi ve kardiyoloji değerlendirmesi önerilir.';
+      } else {
+        res.status = 'high';
+        res.riskClass = 'Yüksek Risk (6 haftalık MACE ~%50–65)';
+        res.detail = 'Acil yatış ve erken invaziv strateji / kardiyoloji konsültasyonu önerilir.';
+      }
+      res.pill = fmtNum(t) + ' • ' + (t <= 3 ? 'Düşük' : (t <= 6 ? 'Orta' : 'Yüksek'));
+    } else if (score.evaluator === 'wells-dvt') {
+      var twoTierD = (t >= 2) ? 'DVT olası (≥2)' : 'DVT olası değil (≤1)';
+      var threeTierD = (t <= 0) ? 'Düşük (≤0)' : (t <= 2 ? 'Orta (1–2)' : 'Yüksek (≥3)');
+      if (t <= 0) {
+        res.status = 'low';
+      } else if (t <= 1) {
+        res.status = 'low';
+      } else {
+        res.status = 'high';
+      }
+      res.riskClass = '2\'li Model: ' + twoTierD;
+      res.detail = (t >= 2)
+        ? 'Doğrudan kompresyon Doppler USG önerilir (D-dimer dışlama için yetersizdir).'
+        : 'D-dimer isteyin; negatifse DVT büyük ölçüde dışlanır, pozitifse kompresyon USG yapılır.';
+      res.alt = 'Klasik 3\'lü Model: ' + threeTierD;
+      res.pill = fmtNum(t) + ' • ' + (t >= 2 ? 'Olası' : 'Düşük');
+    } else if (score.evaluator === 'wells-pe') {
+      var twoTierP = (t > 4) ? 'PE olası (>4)' : 'PE olası değil (≤4)';
+      var threeTierP = (t < 2) ? 'Düşük (<2)' : (t <= 6 ? 'Orta (2–6)' : 'Yüksek (>6)');
+      if (t < 2) {
+        res.status = 'low';
+      } else if (t <= 4) {
+        res.status = 'mod';
+      } else {
+        res.status = 'high';
+      }
+      res.riskClass = 'Modifiye 2\'li: ' + twoTierP;
+      res.detail = (t > 4)
+        ? 'Doğrudan BT pulmoner anjiyografi (BTPA) önerilir; D-dimer dışlama için yetersizdir.'
+        : 'D-dimer ile değerlendirin (negatifse dışlanır, pozitifse BTPA). Düşük (<2) ise PERC uygunluğu ayrıca kontrol edilebilir.';
+      res.alt = 'Klasik 3\'lü Model: ' + threeTierP;
+      res.pill = fmtNum(t) + ' • ' + (t > 4 ? 'Olası' : (t < 2 ? 'Düşük' : 'Orta'));
+    } else if (score.evaluator === 'revised-geneva') {
+      var twoTierG = (t >= 6) ? 'PE olası (≥6)' : 'PE olası değil (≤5)';
+      var threeTierG = (t <= 3) ? 'Düşük (0–3)' : (t <= 10 ? 'Orta (4–10)' : 'Yüksek (≥11)');
+      if (t <= 3) {
+        res.status = 'low';
+        res.detail = 'Düşük klinik olasılık; D-dimer (negatifse dışlanır, pozitifse BTPA) önerilir.';
+      } else if (t <= 10) {
+        res.status = 'mod';
+        res.detail = 'Orta klinik olasılık; D-dimer veya klinik duruma göre doğrudan BTPA değerlendirilir.';
+      } else {
+        res.status = 'high';
+        res.detail = 'Yüksek klinik olasılık; D-dimer beklenmeden BTPA önerilir.';
+      }
+      res.riskClass = 'Klasik 3\'lü: ' + threeTierG;
+      res.alt = '2\'li Model: ' + twoTierG;
+      res.pill = fmtNum(t) + ' • ' + (t <= 3 ? 'Düşük' : (t <= 10 ? 'Orta' : 'Yüksek'));
+    } else if (score.evaluator === 'cha2ds2-va') {
+      if (t === 0) {
+        res.status = 'low';
+        res.riskClass = 'Düşük Risk (ESC 2024)';
+        res.detail = 'Rutin oral antikoagülasyon (OAC) önerilmez; yıllık/periyodik yeniden değerlendirme yapılır.';
+      } else if (t === 1) {
+        res.status = 'mod';
+        res.riskClass = 'Orta Risk (ESC 2024)';
+        res.detail = 'Bireyselleştirilmiş değerlendirme ile OAC düşünülebilir (Sınıf IIa).';
+      } else {
+        res.status = 'high';
+        res.riskClass = 'Yüksek Risk (ESC 2024)';
+        res.detail = 'Kontrendikasyon yoksa OAC önerilir (Sınıf I; valvüler olmayan AF\'de genellikle DOAC tercih edilir).';
+      }
+      res.pill = fmtNum(t) + ' • ' + (t === 0 ? 'Düşük' : (t === 1 ? 'Orta' : 'Yüksek'));
+    } else if (score.evaluator === 'cha2ds2-vasc') {
+      var isFemale = (st.values.sc === '1');
+      if ((!isFemale && t === 0) || (isFemale && t === 1)) {
+        res.status = 'low';
+        res.riskClass = 'Düşük Risk (' + (isFemale ? 'Kadın: 1' : 'Erkek: 0') + ')';
+        res.detail = 'Rutin OAC önerilmez.';
+      } else if ((!isFemale && t === 1) || (isFemale && t === 2)) {
+        res.status = 'mod';
+        res.riskClass = 'Orta Risk (' + (isFemale ? 'Kadın: 2' : 'Erkek: 1') + ')';
+        res.detail = 'OAC düşünülebilir.';
+      } else {
+        res.status = 'high';
+        res.riskClass = 'Yüksek Risk (' + (isFemale ? 'Kadın: ≥3' : 'Erkek: ≥2') + ')';
+        res.detail = 'Kontrendikasyon yoksa OAC önerilir.';
+      }
+      res.alt = 'Not: ESC 2024 cinsiyet maddesini (Sc) çıkararak CHA₂DS₂-VA skoruna geçmiştir.';
+      res.pill = fmtNum(t) + ' • ' + (res.status === 'low' ? 'Düşük' : (res.status === 'mod' ? 'Orta' : 'Yüksek'));
+    } else if (score.evaluator === 'has-bled') {
+      if (t <= 2) {
+        res.status = 'low';
+        res.riskClass = 'Düşük – Orta Kanama Riski (0–2)';
+        res.detail = 'Değiştirilebilir kanama risk faktörlerini kontrol edin; rutin takip uygundur.';
+      } else {
+        res.status = 'high';
+        res.riskClass = 'Yüksek Kanama Riski (≥3)';
+        res.detail = 'OAC kontrendikasyonu DEĞİLDİR! Değiştirilebilir faktörleri (kontrolsüz HT, NSAİİ/antiplatelet, alkol, labil INR) düzeltin ve daha yakın izlem planlayın.';
+      }
+      res.pill = fmtNum(t) + ' • ' + (t >= 3 ? 'Yüksek' : 'Düşük-Orta');
+    } else if (score.evaluator === 'curb65') {
+      if (t <= 1) {
+        res.status = 'low';
+        res.riskClass = 'Düşük Risk (30 günlük mortalite ~%0,6–2,7)';
+        res.detail = 'Hipoksi, oral alım bozukluğu, komorbidite veya sosyal risk yoksa genellikle ayaktan tedavi değerlendirilir.';
+      } else if (t === 2) {
+        res.status = 'mod';
+        res.riskClass = 'Orta Risk (mortalite ~%6,8–9,2)';
+        res.detail = 'Kısa süreli hastane yatışı veya çok yakın kontrollü ayaktan takip değerlendirilir.';
+      } else if (t === 3) {
+        res.status = 'high';
+        res.riskClass = 'Yüksek Risk (3 puan; mortalite ~%14)';
+        res.detail = 'Hastane yatışı gerekir; klinik gidişata göre YBÜ ihtiyacı değerlendirilir.';
+      } else {
+        res.status = 'crit';
+        res.riskClass = 'Çok Yüksek Risk (' + fmtNum(t) + ' puan)';
+        res.detail = 'Ciddi pnömoni; hastane yatışı ve YBÜ (yoğun bakım) değerlendirmesi önceliklidir.';
+      }
+      res.pill = fmtNum(t) + ' • ' + (t <= 1 ? 'Düşük' : (t === 2 ? 'Orta' : (t === 3 ? 'Yüksek' : 'Kritik')));
+    } else if (score.evaluator === 'qsofa') {
+      if (t >= 2) {
+        res.status = 'high';
+        res.riskClass = 'Pozitif (≥2 puan) — Yüksek kötü prognoz riski';
+        res.detail = 'Şüpheli enfeksiyonda organ disfonksiyonu/SOFA ve laktat değerlendirmesini hızlandırın; yakın monitörizasyon ve YBÜ değerlendirmesi yapın.';
+      } else {
+        res.status = 'mod';
+        res.riskClass = 'Negatif (<2 puan) — SEPSİSİ DIŞLAMAZ!';
+        res.detail = 'SSC 2021 uyarısı: qSOFA tek başına sepsis dışlama/tarama aracı değildir. NEWS2, SIRS, klinik bulgular ve laktatla birlikte değerlendirin.';
+      }
+      res.pill = fmtNum(t) + '/3' + (t >= 2 ? ' • Pozitif' : ' • Dışlamaz');
+    } else if (score.evaluator === 'centor') {
+      if (t <= 0) {
+        res.status = 'low';
+        res.riskClass = 'Çok Düşük GAS Olasılığı (~%1–2,5)';
+        res.detail = 'Rutin hızlı antijen testi, kültür veya antibiyotik önerilmez (semptomatik tedavi).';
+      } else if (t === 1) {
+        res.status = 'low';
+        res.riskClass = 'Düşük GAS Olasılığı (~%5–10)';
+        res.detail = 'Rutin test veya antibiyotik önerilmez.';
+      } else if (t === 2) {
+        res.status = 'mod';
+        res.riskClass = 'Orta-Düşük GAS Olasılığı (~%11–17)';
+        res.detail = 'Hızlı antijen testi (RADT) / kültür düşünülebilir; yalnızca pozitifse antibiyotik verilir.';
+      } else if (t === 3) {
+        res.status = 'mod';
+        res.riskClass = 'Orta GAS Olasılığı (~%28–35)';
+        res.detail = 'Hızlı antijen testi / boğaz kültürü önerilir; pozitifse antibiyotik verilir.';
+      } else {
+        res.status = 'high';
+        res.riskClass = 'Yüksek GAS Olasılığı (~%51–53)';
+        res.detail = 'Hızlı antijen/kültür teyidi veya yerel protokole göre seçilmiş vakada ampirik antibiyotik değerlendirilir.';
+      }
+      res.pill = fmtNum(t) + ' • ' + (t <= 1 ? 'Düşük' : (t <= 3 ? 'Orta' : 'Yüksek'));
+    } else if (score.evaluator === 'abcd2') {
+      if (t <= 3) {
+        res.status = 'low';
+        res.riskClass = 'Düşük Skor (2 günlük inme ~%1,0)';
+        res.detail = 'Güncel kılavuz uyarısı: Tek başına düşük skor güvenli taburculuk kanıtı değildir! Erken beyin/vasküler görüntüleme ve nöroloji değerlendirmesi planlayın.';
+      } else if (t <= 5) {
+        res.status = 'mod';
+        res.riskClass = 'Orta Skor (2 günlük inme ~%4,1)';
+        res.detail = 'Acil görüntüleme, vasküler değerlendirme ve yatış/yakın gözlem ile nöroloji konsültasyonu önerilir.';
+      } else {
+        res.status = 'high';
+        res.riskClass = 'Yüksek Skor (2 günlük inme ~%8,1)';
+        res.detail = 'Yüksek erken inme riski; acil hastane yatışı, görüntüleme ve nöroloji değerlendirmesi önerilir.';
+      }
+      res.pill = fmtNum(t) + ' • ' + (t <= 3 ? 'Düşük' : (t <= 5 ? 'Orta' : 'Yüksek'));
+    } else if (score.evaluator === 'alvarado') {
+      if (t <= 4) {
+        res.status = 'low';
+        res.riskClass = 'Düşük Olasılık (0–4)';
+        res.detail = 'Akut apandisit olasılığı düşük; alternatif tanıları değerlendirin ve kötüleşme uyarılarıyla izleyin.';
+      } else if (t <= 6) {
+        res.status = 'mod';
+        res.riskClass = 'Şüpheli / Orta Olasılık (5–6)';
+        res.detail = 'Gözlem, seri karın muayenesi ve USG/BT görüntüleme değerlendirilir.';
+      } else if (t <= 8) {
+        res.status = 'high';
+        res.riskClass = 'Yüksek Olasılık (7–8)';
+        res.detail = 'Akut apandisit olasılığı yüksek; görüntüleme ve cerrahi konsültasyon önerilir.';
+      } else {
+        res.status = 'crit';
+        res.riskClass = 'Çok Yüksek Olasılık (9–10)';
+        res.detail = 'Cerrahi konsültasyon önceliklidir (kurum protokolüne göre tanı doğrulama).';
+      }
+      res.pill = fmtNum(t) + ' • ' + (t <= 4 ? 'Düşük' : (t <= 6 ? 'Şüpheli' : (t <= 8 ? 'Yüksek' : 'Çok Yük.')));
+    }
+
+    res.copyText = score.title + ': ' + res.scoreText + ' — ' + res.riskClass + '. ' + res.detail +
+      (res.alt ? ' (' + res.alt + ')' : '') +
+      (c.breakdown.length ? ' [' + c.breakdown.join(', ') + ']' : '');
+    return res;
+  }
+
+  function evalPerc(score, st, needGate) {
+    var c = collectStandard(score, st);
+    var brStr = c.breakdown.length ? c.breakdown.join(', ') : 'Pozitif kriter yok';
+    if (needGate || c.missing.length > 0) {
+      return makeIncomplete(score, c.answered, c.required, c.total, c.missing.length, needGate, brStr);
+    }
+    if (c.total === 0) {
+      return {
+        status: 'low',
+        pill: 'Negatif (0/8)',
+        scoreText: '0 / 8 kriter',
+        riskClass: 'PERC Negatif — Düşük risk (<%2 PE)',
+        detail: 'Düşük klinik ön test olasılığı onaylı ve 8 kriterin tamamı Hayır; ek D-dimer veya görüntüleme genellikle gerekmez.',
+        alt: '',
+        breakdown: 'Tüm 8 kriter: Hayır',
+        copyText: 'PERC: Negatif (0/8 kriter, düşük ön test olasılığı onaylı) — PE riski <%2; ek test genellikle gerekmez.',
+        isPartial: false
+      };
+    }
+    return {
+      status: 'high',
+      pill: 'Pozitif (' + c.total + '/8)',
+      scoreText: c.total + ' / 8 kriter pozitif',
+      riskClass: 'PERC Pozitif — PE dışlanamaz',
+      detail: 'En az 1 kriter pozitif olduğundan PERC ile dışlama yapılamaz. D-dimer veya klinik olasılığa göre BTPA algoritmasıyla devam edin.',
+      alt: '',
+      breakdown: 'Pozitif: ' + brStr,
+      copyText: 'PERC: Pozitif (' + c.total + '/8 kriter) — PE dışlanamaz; D-dimer/BTPA algoritması önerilir. [' + brStr + ']',
+      isPartial: false
+    };
+  }
+
+  function evalBinaryRule(score, st, needGate, cfg) {
+    var c = collectStandard(score, st);
+    var brStr = c.breakdown.length ? c.breakdown.join(', ') : 'Pozitif kriter yok';
+    if (needGate || c.missing.length > 0) {
+      return makeIncomplete(score, c.answered, c.required, c.total, c.missing.length, needGate, brStr);
+    }
+    if (c.total === 0) {
+      return {
+        status: 'low',
+        pill: cfg.negPill,
+        scoreText: '0 / ' + c.required + ' kriter',
+        riskClass: cfg.negTitle,
+        detail: cfg.negDetail,
+        alt: '',
+        breakdown: 'Tüm kriterler: Hayır',
+        copyText: score.title + ': 0/' + c.required + ' kriter (ön koşul uygun) — ' + cfg.negTitle + '.',
+        isPartial: false
+      };
+    }
+    return {
+      status: 'high',
+      pill: cfg.posPillPrefix + c.total + '/' + c.required + ')',
+      scoreText: c.total + ' / ' + c.required + ' kriter pozitif',
+      riskClass: cfg.posTitle,
+      detail: cfg.posDetail,
+      alt: '',
+      breakdown: 'Pozitif: ' + brStr,
+      copyText: score.title + ': ' + c.total + '/' + c.required + ' kriter pozitif — ' + cfg.posTitle + '. [' + brStr + ']',
+      isPartial: false
+    };
+  }
+
+  function evalOttawaAnkle(score, st, needGate) {
+    var region = st.mode.ottawaRegion || 'both';
+    var c = collectStandard(score, st);
+    var brStr = c.breakdown.length ? c.breakdown.join(', ') : 'Pozitif kriter yok';
+    var regText = (region === 'ankle') ? 'Malleol/Ayak Bileği' : (region === 'midfoot' ? 'Orta Ayak' : 'Ayak Bileği + Orta Ayak');
+
+    if (needGate || c.missing.length > 0) {
+      return makeIncomplete(score, c.answered, c.required, c.total, c.missing.length, needGate, brStr);
+    }
+
+    var anklePos = (st.values.m_lat === 'yes' || st.values.m_med === 'yes' || st.values.m_walk === 'yes');
+    var midPos = (st.values.f_nav === 'yes' || st.values.f_mt5 === 'yes' || st.values.f_walk === 'yes');
+
+    var recs = [];
+    if ((region === 'both' || region === 'ankle') && anklePos) {
+      recs.push('Ayak bileği grafisi');
+    }
+    if ((region === 'both' || region === 'midfoot') && midPos) {
+      recs.push('Ayak grafisi');
+    }
+
+    if (recs.length === 0) {
+      return {
+        status: 'low',
+        pill: 'Grafi yok (0)',
+        scoreText: '0 / ' + c.required + ' kriter',
+        riskClass: 'Kırık olasılığı çok düşük — Rutin grafi genellikle gerekmez',
+        detail: 'Değerlendirilen bölge (' + regText + ') için tüm kriterler Hayır (ön koşul uygun).',
+        alt: '',
+        breakdown: 'Bölge: ' + regText,
+        copyText: 'Ottawa Ayak Bileği/Ayak (' + regText + '): 0/' + c.required + ' kriter (ön koşul uygun) — Rutin grafi genellikle gerekmez.',
+        isPartial: false
+      };
+    }
+
+    return {
+      status: 'high',
+      pill: 'Grafi Endike',
+      scoreText: c.total + ' / ' + c.required + ' kriter pozitif',
+      riskClass: 'Endike: ' + recs.join(' + '),
+      detail: 'Pozitif kriter(ler) saptandı; ilgili bölge grafisini isteyin.',
+      alt: 'Bölge: ' + regText,
+      breakdown: 'Pozitif: ' + brStr,
+      copyText: 'Ottawa Ayak Bileği/Ayak (' + regText + '): ' + c.total + '/' + c.required + ' kriter pozitif — ' + recs.join(' + ') + ' endike. [' + brStr + ']',
+      isPartial: false
+    };
+  }
+
+  function evalCchr(score, st, needGate) {
+    var c = collectStandard(score, st);
+    var brStr = c.breakdown.length ? c.breakdown.join(', ') : 'Pozitif kriter yok';
+    if (needGate || c.missing.length > 0) {
+      return makeIncomplete(score, c.answered, c.required, c.total, c.missing.length, needGate, brStr);
+    }
+
+    var highPos = (st.values.hr_gcs === 'yes' || st.values.hr_open === 'yes' || st.values.hr_basal === 'yes' || st.values.hr_vomit === 'yes' || st.values.hr_age65 === 'yes');
+    var modPos = (st.values.mr_amnesia === 'yes' || st.values.mr_mech === 'yes');
+
+    if (highPos) {
+      return {
+        status: 'crit',
+        pill: 'Acil BT (Yüksek)',
+        scoreText: 'Yüksek Risk Kriteri (+)',
+        riskClass: 'Acil Kafa BT Önerilir (Yüksek Öncelik)',
+        detail: 'En az 1 yüksek risk kriteri pozitif (nöroşirürjik girişim riski açısından önemli).',
+        alt: modPos ? 'Ayrıca orta risk kriteri de pozitif.' : '',
+        breakdown: 'Pozitif: ' + brStr,
+        copyText: 'CCHR (Kanada Kafa BT): YÜKSEK RİSK KRİTERİ POZİTİF — Acil kafa BT önerilir. [' + brStr + ']',
+        isPartial: false
+      };
+    }
+    if (modPos) {
+      return {
+        status: 'mod',
+        pill: 'BT Önerilir (Orta)',
+        scoreText: 'Orta Risk Kriteri (+)',
+        riskClass: 'Kafa BT Önerilir (Orta Risk)',
+        detail: 'Yüksek risk kriteri yok; ancak en az 1 orta risk kriteri pozitif olduğundan BT değerlendirilir.',
+        alt: '',
+        breakdown: 'Pozitif: ' + brStr,
+        copyText: 'CCHR (Kanada Kafa BT): ORTA RİSK KRİTERİ POZİTİF — Kafa BT önerilir. [' + brStr + ']',
+        isPartial: false
+      };
+    }
+    return {
+      status: 'low',
+      pill: 'BT Gerekmez',
+      scoreText: '0 / 7 kriter',
+      riskClass: 'Düşük Risk — Rutin kafa BT önerilmez',
+      detail: 'Ön koşul uygun, dışlama yok ve yüksek/orta risk kriterlerinin tamamı Hayır. Kafa travması gözlem ve geri dönüş uyarıları verilerek değerlendirilir.',
+      alt: '',
+      breakdown: 'Yüksek risk: 0/5, Orta risk: 0/2',
+      copyText: 'CCHR (Kanada Kafa BT): Negatif (0/7 kriter, ön koşul uygun ve dışlama yok) — Rutin kafa BT önerilmez.',
+      isPartial: false
+    };
+  }
+
+  function evalNews2(score, st) {
+    var c = collectStandard(score, st);
+    var brStr = c.breakdown.length ? c.breakdown.join(', ') : 'Tüm parametreler 0';
+    var scaleLbl = (st.mode.news2Scale === 'scale2') ? 'Ölçek 2 (%88–92 hedef)' : 'Ölçek 1 (Standart)';
+
+    if (c.missing.length > 0) {
+      return makeIncomplete(score, c.answered, c.required, c.total, c.missing.length, false, brStr);
+    }
+
+    var t = c.total;
+    var single3 = (c.maxSingle >= 3);
+    var res = {
+      status: 'low',
+      pill: fmtNum(t) + ' puan',
+      scoreText: fmtNum(t) + ' / 20 puan',
+      riskClass: '',
+      detail: '',
+      alt: scaleLbl + (single3 ? ' • Tek parametrede 3 puan uyarısı!' : ''),
+      breakdown: 'Katkı: ' + brStr,
+      copyText: '',
+      isPartial: false
+    };
+
+    if (t >= 7) {
+      res.status = 'crit';
+      res.riskClass = 'Yüksek Klinik Risk (≥7)';
+      res.detail = 'Acil kritik yanıt! Sürekli monitörizasyon, hızlı hekim/resüsitasyon ve YBÜ değerlendirmesi gerekir; sepsis taramasını hemen başlatın.';
+      res.pill = fmtNum(t) + ' • Yüksek';
+    } else if (t >= 5) {
+      res.status = 'high';
+      res.riskClass = 'Orta Klinik Risk (5–6)';
+      res.detail = 'Acil klinik yanıt eşiği; en az saatlik izlem, erken kıdemli hekim değerlendirmesi ve sepsis taraması tetiklenir.';
+      res.pill = fmtNum(t) + ' • Orta';
+    } else if (single3) {
+      res.status = 'mod';
+      res.riskClass = 'Düşük–Orta Risk (Tek parametrede 3 puan)';
+      res.detail = 'Toplam <5 olsa bile tek bir parametrede 3 puan vardır; acil hekim değerlendirmesi ve en az saatlik izlem gerekir.';
+      res.pill = fmtNum(t) + ' • Tek=3!';
+    } else if (t >= 1) {
+      res.status = 'low';
+      res.riskClass = 'Düşük Klinik Risk (1–4)';
+      res.detail = 'Değerlendirme ve izlem sıklığını artırın (genellikle 4–6 saatte bir veya klinik gereksinime göre).';
+      res.pill = fmtNum(t) + ' • Düşük';
+    } else {
+      res.status = 'low';
+      res.riskClass = 'Düşük Klinik Risk (0)';
+      res.detail = 'Rutin gözlem (genellikle ≥12 saatte bir); klinik değişiklikte yeniden hesaplayın.';
+      res.pill = '0 • Düşük';
+    }
+
+    res.copyText = 'NEWS2 (' + scaleLbl + '): ' + fmtNum(t) + '/20 puan — ' + res.riskClass +
+      (single3 && t < 7 ? ' [tek parametrede 3 puan]' : '') +
+      (c.breakdown.length ? ' [' + c.breakdown.join(', ') + ']' : '');
+    return res;
+  }
+
+  function evalGcs(score, st) {
+    var ev = st.values.e;
+    var vv = st.values.v;
+    var mv = st.values.m;
+    var answered = 0;
+    if (ev) answered++;
+    if (vv) answered++;
+    if (mv) answered++;
+
+    if (answered < 3) {
+      return {
+        status: 'pending',
+        pill: 'Eksik ' + (3 - answered) + '/3',
+        scoreText: 'Eksik veri (' + answered + '/3)',
+        riskClass: 'Kesin GKS üretilmedi',
+        detail: 'E, V ve M bileşenlerinin üçünü de seçin (değerlendirilemiyorsa NT / T seçeneğini işaretleyin).',
+        alt: '',
+        breakdown: 'E: ' + (ev ? ev : '—') + ' | V: ' + (vv ? vv : '—') + ' | M: ' + (mv ? mv : '—'),
+        copyText: 'GKS: Eksik veri (E:' + (ev || '?') + ' V:' + (vv || '?') + ' M:' + (mv || '?') + ') — Değerlendirme tamamlanmadı.',
+        isPartial: true
+      };
+    }
+
+    var eNon = (ev === 'NT');
+    var vNon = (vv === 'NT' || vv === 'T');
+    var mNon = (mv === 'NT');
+    var hasNon = (eNon || vNon || mNon);
+
+    var numSum = 0;
+    if (!eNon) numSum += parseInt(ev, 10);
+    if (!vNon) numSum += parseInt(vv, 10);
+    if (!mNon) numSum += parseInt(mv, 10);
+
+    var compStr = 'E' + (eNon ? 'NT' : ev) + ' V' + vv + ' M' + (mNon ? 'NT' : mv);
+
+    if (hasNon) {
+      var allNon = (eNon && vNon && mNon);
+      var suffix = (vv === 'T' && !eNon && !mNon) ? 'T' : ' (NT)';
+      var scoreLbl = allNon ? 'Değerlendirilemiyor' : ((vv === 'T' && !eNon && !mNon) ? (numSum + 'T') : (numSum + ' + NT'));
+      var pillLbl = allNon ? 'NT' : (numSum + (vv === 'T' ? 'T' : ' NT'));
+      var copyHead = allNon ? ('GKS: Değerlendirilemiyor (' + compStr + ')') : ('GKS: ' + numSum + suffix + ' (' + compStr + ')');
+      return {
+        status: 'mod',
+        pill: pillLbl,
+        scoreText: scoreLbl,
+        riskClass: 'Entübe / Değerlendirilemeyen bileşen var',
+        detail: 'NT/T bileşeni "1" sayılmamalıdır. Klasik şiddet sınıfı (13–15 / 9–12 / ≤8) otomatik atanmamıştır; E-V-M ayrı takip edilmeli ve sedasyon/intoksikasyon belirtilmelidir.',
+        alt: allNon ? compStr : (compStr + ' (ölçülebilen sayısal alt toplam: ' + numSum + ')'),
+        breakdown: 'Bileşenler: ' + compStr,
+        copyText: copyHead + ' — NT/T bileşeni nedeniyle klasik toplam sınıf atanmadı; sedasyon/intoksikasyon açısından ayrıca değerlendirin.',
+        isPartial: false
+      };
+    }
+
+    var stClass = 'low';
+    var clsLbl = 'Hafif (13–15)';
+    var det = 'Hafif bilinç değişikliği veya normal (15). Travmada/akut tabloda seri GKS ve pupil takibi yapın.';
+    if (numSum <= 8) {
+      stClass = 'crit';
+      clsLbl = 'Ağır (3–8) — Hava yolu koruma değerlendirin!';
+      det = 'Ciddi bilinç depresyonu; acil hava yolu güvenliği/entübasyon ihtiyacı ve altta yatan neden (travma, metabolik, toksik) araştırılmalıdır.';
+    } else if (numSum <= 12) {
+      stClass = 'high';
+      clsLbl = 'Orta (9–12)';
+      det = 'Orta derecede bilinç bozukluğu; yakın monitörizasyon, neden araştırması ve nörolojik tekrar değerlendirme gerekir.';
+    }
+
+    return {
+      status: stClass,
+      pill: numSum + ' (' + compStr.replace(/\s+/g, '') + ')',
+      scoreText: numSum + ' / 15 (' + compStr + ')',
+      riskClass: clsLbl,
+      detail: det,
+      alt: 'Sedasyon, alkol/madde intoksikasyonu veya nöromüsküler bloker etkisini ayrıca not edin.',
+      breakdown: 'E: ' + ev + ' | V: ' + vv + ' | M: ' + mv,
+      copyText: 'GKS: ' + numSum + '/15 (' + compStr + ') — ' + clsLbl + '.',
+      isPartial: false
+    };
+  }
+
+  function evalGbs(score, st) {
+    var c = collectStandard(score, st);
+    var brStr = c.breakdown.length ? c.breakdown.join(', ') : 'Tüm parametreler 0';
+
+    if (c.missing.length > 0) {
+      var sexNote = !st.values.sex ? ' (Hb eşikleri için önce cinsiyeti seçin)' : '';
+      return makeIncomplete(score, c.answered, c.required, c.total, c.missing.length, false, brStr + sexNote);
+    }
+
+    var t = c.total;
+    var res = {
+      status: 'low',
+      pill: fmtNum(t) + ' puan',
+      scoreText: fmtNum(t) + ' / 23 puan',
+      riskClass: '',
+      detail: '',
+      alt: '',
+      breakdown: 'Katkı: ' + brStr,
+      copyText: '',
+      isPartial: false
+    };
+
+    if (t === 0) {
+      res.status = 'low';
+      res.riskClass = 'Çok Düşük Risk (GBS 0)';
+      res.detail = 'Hemodinamik stabil, komorbidite ve sosyal erişim riski yoksa ayaktan endoskopi değerlendirilebilir (kurum protokolüyle teyit edin).';
+      res.pill = '0 • Çok düşük';
+    } else if (t === 1) {
+      res.status = 'low';
+      res.riskClass = 'Düşük Risk (GBS 1)';
+      res.detail = 'ESGE 2021 kılavuzu ≤1 puanı çok düşük risk grubunda değerlendirir; ancak yatış veya yakın ayaktan takip kararını kurum protokolüne ve klinik stabiliteye göre verin.';
+      res.pill = '1 • Düşük';
+    } else if (t <= 5) {
+      res.status = 'mod';
+      res.riskClass = 'Orta Risk (GBS 2–5)';
+      res.detail = 'Hastane gözlemi/yatışı, hemodinamik takip ve endoskopi planlaması önerilir.';
+      res.pill = fmtNum(t) + ' • Orta';
+    } else {
+      res.status = 'high';
+      res.riskClass = 'Yüksek Risk (GBS ≥6)';
+      res.detail = 'Transfüzyon/endoskopik müdahale olasılığı yüksektir; yatış, resüsitasyon ve erken endoskopi/gastroenteroloji konsültasyonu önerilir.';
+      res.pill = fmtNum(t) + ' • Yüksek';
+    }
+
+    res.copyText = 'GBS (Glasgow-Blatchford): ' + fmtNum(t) + '/23 puan — ' + res.riskClass +
+      (c.breakdown.length ? ' [' + c.breakdown.join(', ') + ']' : '');
+    return res;
+  }
+
+  function makeIncomplete(score, answered, required, partialTotal, missingCount, needGate, brStr) {
+    var msgParts = [];
+    if (needGate) {
+      msgParts.push('ön koşul onayı');
+    }
+    if (missingCount > 0) {
+      msgParts.push(missingCount + '/' + required + ' parametre');
+    }
+    var missText = msgParts.join(' ve ');
+    var showPartial = (answered > 0 && score.evaluator !== 'perc' && score.evaluator !== 'ottawa-ankle' && score.evaluator !== 'ottawa-knee' && score.evaluator !== 'nexus' && score.evaluator !== 'cchr');
+
+    return {
+      status: 'pending',
+      pill: 'Eksik ' + (needGate ? '!' : (missingCount + '/' + required)),
+      scoreText: showPartial ? ('Ara toplam: ' + fmtNum(partialTotal)) : ('Eksik veri (' + answered + '/' + required + ')'),
+      riskClass: 'Kesin risk sınıfı üretilmedi',
+      detail: 'Eksik: ' + missText + '. Tüm zorunlu kriterleri işaretlemeden klinik risk sınıfına göre karar vermeyin.',
+      alt: '',
+      breakdown: answered > 0 ? ('Girilenler: ' + brStr) : 'Henüz kriter işaretlenmedi.',
+      copyText: score.title + ': [EKSİK VERİ — ' + missText + ' tamamlanmadı]' +
+        (showPartial ? ' Geçici ara toplam: ' + fmtNum(partialTotal) + ' puan.' : '') +
+        ' Kesin risk sınıfı üretilmedi.',
+      isPartial: true
+    };
+  }
+
+  /* ===================== RENDERING ===================== */
+  function renderChips() {
+    var row = document.getElementById('chipsRow');
+    if (!row) {
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < CATEGORIES.length; i++) {
+      var c = CATEGORIES[i];
+      var cls = (activeCategory === c.id) ? 'chip active' : 'chip';
+      html += '<button type="button" class="' + cls + '" data-cat="' + c.id + '" role="tab" aria-selected="' + (activeCategory === c.id ? 'true' : 'false') + '">' + escapeHtml(c.label) + '</button>';
+    }
+    row.innerHTML = html;
+  }
+
+  function getFilteredScores() {
+    var q = trNormalize(searchQuery);
+    var out = [];
+    for (var i = 0; i < SCORES.length; i++) {
+      var s = SCORES[i];
+      if (activeCategory === 'fav' && !isFav(s.id)) {
+        continue;
+      }
+      if (activeCategory !== 'all' && activeCategory !== 'fav' && s.cat !== activeCategory) {
+        continue;
+      }
+      if (q) {
+        var hay = trNormalize(s.title + ' ' + s.subtitle + ' ' + s.catLabel + ' ' + (s.keywords || '') + ' ' + (s.badge || ''));
+        var tokens = q.split(' ');
+        var ok = true;
+        for (var k = 0; k < tokens.length; k++) {
+          if (tokens[k] && hay.indexOf(tokens[k]) === -1) {
+            ok = false;
+            break;
+          }
+        }
+        if (!ok) {
+          continue;
+        }
+      }
+      out.push(s);
+    }
+    return out;
+  }
+
+  function updateToggleAllLabel(filtered) {
+    var btn = document.getElementById('toggleAllBtn');
+    if (!btn) {
+      return;
+    }
+    if (!filtered || filtered.length === 0) {
+      btn.textContent = 'Tümünü Aç';
+      return;
+    }
+    var anyClosed = false;
+    for (var i = 0; i < filtered.length; i++) {
+      if (!openCards[filtered[i].id]) {
+        anyClosed = true;
+        break;
+      }
+    }
+    btn.textContent = anyClosed ? 'Tümünü Aç' : 'Tümünü Kapat';
+  }
+
+  function renderCards() {
+    var container = document.getElementById('cardsContainer');
+    var countEl = document.getElementById('visibleCount');
+    if (!container) {
+      return;
+    }
+    var filtered = getFilteredScores();
+    if (countEl) {
+      countEl.textContent = filtered.length + ' skor';
+    }
+    updateToggleAllLabel(filtered);
+
+    if (filtered.length === 0) {
+      var msg = (activeCategory === 'fav')
+        ? '<strong>Henüz favori skor yok</strong>Bir skor kartındaki ☆ yıldız simgesine dokunarak hızlı erişim listenize ekleyebilirsiniz.'
+        : '<strong>Sonuç bulunamadı</strong>Arama ifadenizi veya kategori filtresini temizleyip tekrar deneyin.';
+      container.innerHTML = '<div class="empty-state">' + msg + '</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < filtered.length; i++) {
+      html += buildCardHtml(filtered[i]);
+    }
+    container.innerHTML = html;
+  }
+
+  function buildCardHtml(score) {
+    var isOpen = !!openCards[score.id];
+    var fav = isFav(score.id);
+    var res = evalScore(score);
+    var st = getScoreState(score.id);
+    var badgeHtml = '';
+    if (score.badge) {
+      var warnCls = (score.badge.indexOf('Uyarı') !== -1) ? 'card-badge warn' : 'card-badge';
+      badgeHtml = '<span class="' + warnCls + '">' + escapeHtml(score.badge) + '</span>';
+    }
+
+    var pillCls = 'card-status-pill';
+    if (res.status && res.status !== 'pending') {
+      pillCls += ' ' + res.status;
+    } else if (hasAnyInput(st)) {
+      pillCls += ' pending';
+    }
+    var pillLabel = (res.status === 'pending' && !hasAnyInput(st)) ? score.catLabel : res.pill;
+
+    var html = '';
+    html += '<article class="score-card' + (isOpen ? ' is-open' : '') + '" id="card-' + score.id + '">';
+    html += '<div class="card-head">';
+    html += '<button type="button" class="card-head-toggle" data-action="toggle-card" data-id="' + score.id + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">';
+    html += '<div class="card-title-col">';
+    html += '<div class="card-title-line"><span class="card-title">' + escapeHtml(score.title) + '</span>' + badgeHtml + '</div>';
+    html += '<div class="card-sub">' + escapeHtml(score.subtitle) + '</div>';
+    html += '</div>';
+    html += '<span class="' + pillCls + '" id="pill-' + score.id + '">' + escapeHtml(pillLabel) + '</span>';
+    html += '</button>';
+    html += '<div class="card-side-btns">';
+    html += '<button type="button" class="fav-btn' + (fav ? ' is-fav' : '') + '" id="fav-' + score.id + '" data-action="fav" data-id="' + score.id + '" aria-label="' + (fav ? 'Favorilerden çıkar' : 'Favorilere ekle') + '">' + (fav ? '★' : '☆') + '</button>';
+    html += '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+    html += '</div>';
+    html += '</div>';
+
+    html += '<div class="card-body" id="body-' + score.id + '">';
+    html += buildCardBodyInner(score, st, res);
+    html += '</div>';
+    html += '</article>';
+    return html;
+  }
+
+  function hasAnyInput(st) {
+    if (st.gate !== null) {
+      return true;
+    }
+    for (var k in st.values) {
+      if (Object.prototype.hasOwnProperty.call(st.values, k) && st.values[k] !== null && typeof st.values[k] !== 'undefined') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function buildCardBodyInner(score, st, res) {
+    var html = '';
+
+    /* Prerequisite / exclusion banner */
+    if (score.prereq) {
+      html += '<div class="prereq-box' + (score.prereqDanger ? ' danger-banner' : '') + '">' + score.prereq + '</div>';
+    }
+
+    /* Interactive Prerequisite Gate */
+    if (score.prereqGate) {
+      html += '<div class="gate-box">';
+      html += '<div class="gate-title">' + escapeHtml(score.prereqGate.question) + '</div>';
+      html += '<div class="seg-group">';
+      html += '<button type="button" class="seg-btn' + (st.gate === 'yes' ? ' active' : '') + '" data-action="gate" data-id="' + score.id + '" data-val="yes" aria-pressed="' + (st.gate === 'yes' ? 'true' : 'false') + '">' + escapeHtml(score.prereqGate.yesLabel) + '</button>';
+      html += '<button type="button" class="seg-btn' + (st.gate === 'no' ? ' active-warn' : '') + '" data-action="gate" data-id="' + score.id + '" data-val="no" aria-pressed="' + (st.gate === 'no' ? 'true' : 'false') + '">' + escapeHtml(score.prereqGate.noLabel) + '</button>';
+      html += '</div></div>';
+    }
+
+    /* Mode switches */
+    if (score.id === 'news2') {
+      html += '<div class="mode-bar"><div class="mode-label">SpO₂ Ölçeği (Ölçek 2 yalnızca hekim onaylı hiperkapnik yetmezlikte):</div><div class="seg-group">';
+      html += '<button type="button" class="seg-btn' + (st.mode.news2Scale === 'scale1' ? ' active' : '') + '" data-action="mode" data-id="news2" data-mode="news2Scale" data-val="scale1">Ölçek 1 (Standart)</button>';
+      html += '<button type="button" class="seg-btn' + (st.mode.news2Scale === 'scale2' ? ' active-warn' : '') + '" data-action="mode" data-id="news2" data-mode="news2Scale" data-val="scale2">Ölçek 2 (%88–92)</button>';
+      html += '</div>';
+      if (st.mode.news2Scale === 'scale2') {
+        html += '<div class="scale2-warn">Ölçek 2 aktif: Yalnızca hekim onaylı hiperkapnik solunum yetmezliği (hedef %88–92) için kullanın. Sıfırla basıldığında Ölçek 1\'e döner.</div>';
+      }
+      html += '</div>';
+    } else if (score.id === 'ottawa-ankle') {
+      html += '<div class="mode-bar"><div class="mode-label">Değerlendirilen Bölge:</div><div class="seg-group">';
+      html += '<button type="button" class="seg-btn' + (st.mode.ottawaRegion === 'both' ? ' active' : '') + '" data-action="mode" data-id="ottawa-ankle" data-mode="ottawaRegion" data-val="both">Her İkisi</button>';
+      html += '<button type="button" class="seg-btn' + (st.mode.ottawaRegion === 'ankle' ? ' active' : '') + '" data-action="mode" data-id="ottawa-ankle" data-mode="ottawaRegion" data-val="ankle">Malleol (Bilek)</button>';
+      html += '<button type="button" class="seg-btn' + (st.mode.ottawaRegion === 'midfoot' ? ' active' : '') + '" data-action="mode" data-id="ottawa-ankle" data-mode="ottawaRegion" data-val="midfoot">Orta Ayak</button>';
+      html += '</div></div>';
+    } else if (score.id === 'gbs') {
+      html += '<div class="mode-bar"><div class="mode-label">Laboratuvar Üre / BUN Birimi:</div><div class="seg-group">';
+      html += '<button type="button" class="seg-btn' + (st.mode.gbsUnit === 'urea_mg' ? ' active' : '') + '" data-action="mode" data-id="gbs" data-mode="gbsUnit" data-val="urea_mg">Üre (mg/dL)</button>';
+      html += '<button type="button" class="seg-btn' + (st.mode.gbsUnit === 'bun_mg' ? ' active' : '') + '" data-action="mode" data-id="gbs" data-mode="gbsUnit" data-val="bun_mg">BUN (mg/dL)</button>';
+      html += '<button type="button" class="seg-btn' + (st.mode.gbsUnit === 'mmol' ? ' active' : '') + '" data-action="mode" data-id="gbs" data-mode="gbsUnit" data-val="mmol">Üre (mmol/L)</button>';
+      html += '</div></div>';
+    }
+
+    /* Fields */
+    var isBlockedGate = !!(score.prereqGate && st.gate === 'no');
+    html += '<div' + (isBlockedGate ? ' class="fields-blocked" aria-disabled="true"' : '') + '>';
+    var fields = getActiveFields(score, st);
+    var lastGroup = null;
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+
+      if (score.id === 'ottawa-ankle' && f.group !== lastGroup) {
+        lastGroup = f.group;
+        html += '<div class="section-sep">' + (f.group === 'ankle' ? 'A) Ayak Bileği Grafisi Kriterleri (Malleol)' : 'B) Ayak Grafisi Kriterleri (Orta Ayak)') + '</div>';
+      } else if (score.id === 'cchr' && f.group !== lastGroup) {
+        lastGroup = f.group;
+        html += '<div class="section-sep">' + (f.group === 'high' ? 'Yüksek Risk Kriterleri (Nöroşirürjik Girişim)' : 'Orta Risk Kriterleri (Anlamlı BT Lezyonu)') + '</div>';
+      }
+
+      var curVal = st.values[f.key];
+      var isMissing = (typeof curVal === 'undefined' || curVal === null || curVal === '');
+
+      if (f.type === 'yesno') {
+        var ptsCls = (f.pts < 0) ? 'field-pts-tag neg' : 'field-pts-tag';
+        var ptsStr = (score.evaluator === 'perc' || score.evaluator === 'ottawa-ankle' || score.evaluator === 'ottawa-knee' || score.evaluator === 'nexus' || score.evaluator === 'cchr')
+          ? ''
+          : '<span class="' + ptsCls + '">' + (f.pts >= 0 ? '+' : '') + fmtNum(f.pts) + '</span>';
+
+        var noCls = 'yn-btn' + (curVal === 'no' ? ' active-no' : '');
+        var yesCls = 'yn-btn';
+        if (curVal === 'yes') {
+          yesCls += f.warnYes ? ' active-yes-warn' : ' active-yes';
+        }
+
+        html += '<div class="field-row' + (isMissing ? ' missing-highlight' : '') + '">';
+        html += '<div class="field-yn">';
+        html += '<div class="field-text"><div class="field-label">' + escapeHtml(f.label) + ptsStr + '</div>';
+        if (f.help) {
+          html += '<div class="field-help">' + escapeHtml(f.help) + '</div>';
+        }
+        html += '</div>';
+        html += '<div class="yn-group">';
+        html += '<button type="button" class="' + noCls + '" data-action="set" data-id="' + score.id + '" data-key="' + f.key + '" data-val="no" aria-pressed="' + (curVal === 'no' ? 'true' : 'false') + '">Hayır</button>';
+        html += '<button type="button" class="' + yesCls + '" data-action="set" data-id="' + score.id + '" data-key="' + f.key + '" data-val="yes" aria-pressed="' + (curVal === 'yes' ? 'true' : 'false') + '">Evet</button>';
+        html += '</div></div></div>';
+      } else if (f.type === 'radio') {
+        var opts = getFieldOptions(score, f, st);
+        html += '<div class="field-row' + (isMissing ? ' missing-highlight' : '') + '">';
+        var dispLabel = f.label;
+        if (f.dynamicSpo2) {
+          dispLabel = 'SpO₂ (%) — ' + (st.mode.news2Scale === 'scale2' ? 'Ölçek 2: Hedef %88–92' : 'Ölçek 1: Standart');
+        }
+        html += '<div class="field-label">' + escapeHtml(dispLabel) + '</div>';
+        if (f.help) {
+          html += '<div class="field-help">' + escapeHtml(f.help) + '</div>';
+        }
+        if (f.dynamicHb && !st.values.sex) {
+          html += '<div class="field-help" style="margin-top:6px;font-style:italic;">Hemoglobin eşiklerini görmek için yukarıdan cinsiyeti seçin.</div>';
+        } else {
+          html += '<div class="radio-opts">';
+          for (var j = 0; j < opts.length; j++) {
+            var o = opts[j];
+            var oCls = 'opt-btn' + (f.compact ? ' compact' : '') + (curVal === o.v ? ' active' : '');
+            var pTag = '';
+            if (score.evaluator === 'gbs' && f.key === 'sex') {
+              pTag = '';
+            } else if (o.pts === null) {
+              pTag = '<span class="opt-pts">NT</span>';
+            } else {
+              pTag = '<span class="opt-pts">' + (o.pts > 0 ? '+' : '') + fmtNum(o.pts) + '</span>';
+            }
+            html += '<button type="button" class="' + oCls + '" data-action="set" data-id="' + score.id + '" data-key="' + f.key + '" data-val="' + escapeHtml(o.v) + '" aria-pressed="' + (curVal === o.v ? 'true' : 'false') + '"><span>' + escapeHtml(o.label) + '</span>' + pTag + '</button>';
+          }
+          html += '</div>';
+        }
+        html += '</div>';
+      }
+    }
+
+    html += '</div>';
+
+    /* Result panel */
+    html += '<div class="result-box ' + res.status + '">';
+    html += '<div class="result-top"><span class="result-score">' + escapeHtml(res.scoreText) + '</span><span class="result-class">' + escapeHtml(res.riskClass) + '</span></div>';
+    html += '<div class="result-detail">' + escapeHtml(res.detail) + '</div>';
+    if (res.alt) {
+      html += '<div class="result-alt">' + escapeHtml(res.alt) + '</div>';
+    }
+    if (res.breakdown) {
+      html += '<div class="result-breakdown">' + escapeHtml(res.breakdown) + '</div>';
+    }
+    html += '</div>';
+
+    /* Action buttons */
+    html += '<div class="card-actions">';
+    html += '<button type="button" class="btn btn-reset" data-action="reset" data-id="' + score.id + '">Sıfırla</button>';
+    html += '<button type="button" class="btn btn-copy" data-action="copy" data-id="' + score.id + '">Notu Kopyala</button>';
+    html += '</div>';
+
+    /* Clinical threshold / extra note */
+    if (score.note) {
+      html += '<div class="note-box">' + score.note + '</div>';
+    }
+
+    /* Source & mandatory disclaimer */
+    html += '<div class="card-footer">';
+    html += '<div>' + escapeHtml(score.source) + '</div>';
+    html += '<div class="disclaimer-inline">Bu araç klinik yargının yerine geçmez; kurum protokolüyle teyit edin.</div>';
+    html += '</div>';
+
+    return html;
+  }
+
+  function refreshCard(id) {
+    var score = SCORE_MAP[id];
+    if (!score) {
+      return;
+    }
+    var st = getScoreState(id);
+    var res = evalScore(score);
+    var body = document.getElementById('body-' + id);
+    if (body) {
+      body.innerHTML = buildCardBodyInner(score, st, res);
+    }
+    var pill = document.getElementById('pill-' + id);
+    if (pill) {
+      var pillCls = 'card-status-pill';
+      if (res.status && res.status !== 'pending') {
+        pillCls += ' ' + res.status;
+      } else if (hasAnyInput(st)) {
+        pillCls += ' pending';
+      }
+      pill.className = pillCls;
+      pill.textContent = (res.status === 'pending' && !hasAnyInput(st)) ? score.catLabel : res.pill;
+    }
+  }
+
+  function resetScore(id) {
+    var prevMode = state[id] && state[id].mode ? state[id].mode : { gbsUnit: 'urea_mg' };
+    state[id] = {
+      gate: null,
+      values: {},
+      mode: {
+        news2Scale: 'scale1',
+        ottawaRegion: 'both',
+        gbsUnit: prevMode.gbsUnit || 'urea_mg'
+      }
+    };
+    refreshCard(id);
+    showToast(SCORE_MAP[id].title + ' sıfırlandı', false);
+  }
+
+  function resetAllScores(silent) {
+    state = {};
+    renderCards();
+    if (!silent) {
+      showToast('Tüm hasta seçimleri sıfırlandı', false);
+    }
+  }
+
+  /* ===================== EVENT BINDINGS ===================== */
+  function initEvents() {
+    var chipsRow = document.getElementById('chipsRow');
+    if (chipsRow) {
+      chipsRow.addEventListener('click', function (ev) {
+        var target = findClosest(ev.target, 'data-cat');
+        if (!target) {
+          return;
+        }
+        activeCategory = target.getAttribute('data-cat');
+        renderChips();
+        renderCards();
+      });
+    }
+
+    var searchInput = document.getElementById('searchInput');
+    var clearBtn = document.getElementById('searchClearBtn');
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        searchQuery = searchInput.value || '';
+        if (clearBtn) {
+          clearBtn.className = searchQuery ? 'search-clear visible' : 'search-clear';
+        }
+        renderCards();
+      });
+    }
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        searchQuery = '';
+        clearBtn.className = 'search-clear';
+        renderCards();
+        searchInput.focus();
+      });
+    }
+
+    var themeBtn = document.getElementById('themeBtn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark', true);
+      });
+    }
+
+    var toggleAllBtn = document.getElementById('toggleAllBtn');
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', function () {
+        var filtered = getFilteredScores();
+        var anyClosed = false;
+        for (var i = 0; i < filtered.length; i++) {
+          if (!openCards[filtered[i].id]) {
+            anyClosed = true;
+            break;
+          }
+        }
+        for (var j = 0; j < filtered.length; j++) {
+          openCards[filtered[j].id] = anyClosed;
+          var cardEl = document.getElementById('card-' + filtered[j].id);
+          if (cardEl) {
+            cardEl.className = anyClosed ? 'score-card is-open' : 'score-card';
+            var hdr = cardEl.querySelector('.card-head-toggle');
+            if (hdr) {
+              hdr.setAttribute('aria-expanded', anyClosed ? 'true' : 'false');
+            }
+          }
+        }
+        updateToggleAllLabel(filtered);
+      });
+    }
+
+    var resetAllBtn = document.getElementById('resetAllBtn');
+    if (resetAllBtn) {
+      resetAllBtn.addEventListener('click', function () {
+        resetAllScores(false);
+      });
+    }
+
+    var container = document.getElementById('cardsContainer');
+    if (container) {
+      container.addEventListener('click', function (ev) {
+        var el = findClosest(ev.target, 'data-action');
+        if (!el) {
+          return;
+        }
+        var action = el.getAttribute('data-action');
+        var id = el.getAttribute('data-id');
+        if (!id || !SCORE_MAP[id]) {
+          return;
+        }
+
+        if (action === 'toggle-card') {
+          openCards[id] = !openCards[id];
+          var cardEl = document.getElementById('card-' + id);
+          if (cardEl) {
+            cardEl.className = openCards[id] ? 'score-card is-open' : 'score-card';
+            el.setAttribute('aria-expanded', openCards[id] ? 'true' : 'false');
+          }
+          updateToggleAllLabel(getFilteredScores());
+        } else if (action === 'fav') {
+          ev.stopPropagation();
+          toggleFav(id);
+        } else if (action === 'gate') {
+          var stG = getScoreState(id);
+          var gVal = el.getAttribute('data-val');
+          stG.gate = (stG.gate === gVal) ? null : gVal;
+          refreshCard(id);
+        } else if (action === 'mode') {
+          var stM = getScoreState(id);
+          var mKey = el.getAttribute('data-mode');
+          var mVal = el.getAttribute('data-val');
+          if (stM.mode[mKey] !== mVal) {
+            stM.mode[mKey] = mVal;
+            /* Safety: changing NEWS2 scale clears SpO2 so Scale 1 value cannot mis-score Scale 2 */
+            if (id === 'news2' && mKey === 'news2Scale') {
+              delete stM.values.spo2;
+            }
+            /* Safety: changing Ottawa region clears hidden region checks so nothing stale lingers */
+            if (id === 'ottawa-ankle' && mKey === 'ottawaRegion') {
+              if (mVal === 'ankle') {
+                delete stM.values.f_nav;
+                delete stM.values.f_mt5;
+                delete stM.values.f_walk;
+              } else if (mVal === 'midfoot') {
+                delete stM.values.m_lat;
+                delete stM.values.m_med;
+                delete stM.values.m_walk;
+              }
+            }
+            refreshCard(id);
+          }
+        } else if (action === 'set') {
+          var stS = getScoreState(id);
+          var fKey = el.getAttribute('data-key');
+          var fVal = el.getAttribute('data-val');
+          /* Tapping same option clears it back to unselected */
+          if (stS.values[fKey] === fVal) {
+            delete stS.values[fKey];
+          } else {
+            stS.values[fKey] = fVal;
+          }
+          /* Safety: changing GBS sex resets Hb because thresholds differ by sex */
+          if (id === 'gbs' && fKey === 'sex') {
+            delete stS.values.hb;
+          }
+          refreshCard(id);
+        } else if (action === 'reset') {
+          resetScore(id);
+        } else if (action === 'copy') {
+          var rCopy = evalScore(SCORE_MAP[id]);
+          copyText(rCopy.copyText, rCopy.isPartial);
+        }
+      });
+    }
+
+    /* Security hygiene: clear in-memory patient selections on bfcache restore */
+    window.addEventListener('pageshow', function (ev) {
+      if (ev && ev.persisted) {
+        resetAllScores(true);
+      }
+    });
+  }
+
+  function findClosest(node, attr) {
+    var cur = node;
+    while (cur && cur !== document) {
+      if (cur.getAttribute && cur.getAttribute(attr) !== null) {
+        return cur;
+      }
+      cur = cur.parentNode;
+    }
+    return null;
+  }
+
+  /* ===================== BOOTSTRAP ===================== */
+  loadTheme();
+  loadFavorites();
+  renderChips();
+  renderCards();
+  initEvents();
+})();
+</script>
+</body>
+</html>
